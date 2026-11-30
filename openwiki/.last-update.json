@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-23T08:14:44.662Z",
+  "updatedAt": "2026-11-30T08:17:14.994Z",
   "command": "update",
   "gitHead": "d06af969477be010f468bf58abbc746b4dec9e9a",
   "model": "us.anthropic.claude-haiku-5-5",
-  "status": "complete",
+  "status": "interrupted",
   "language": "en"
 }

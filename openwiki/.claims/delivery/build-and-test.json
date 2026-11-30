@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:046eea1e20d6d10746e03d89ac9e7a296b374028ba45708266fdb4babe83ba23",
+  "claims": [
+    {
+      "id": "claim_9f235b048e22439787207cb9a5a20532",
+      "statement": "The build npm script is `node -e \"console.log('build ok')\"`; it compiles or bundles nothing and only prints `build ok`.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L4-L7",
+          "version": "repo-lines-v1:sha256:d312b01e23440ae7f2c292b0e5eb817c346c0a2bb1edc8a2a235af19004836aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYTZiN2M3YWRjMTFjZTA5OGE0YTljZjc1MmViZDg1ZGQzZTU4YWMwZjhlODA0ZDkzMjljYWY5YjRhYmZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg5NmFjOTFkNzQ4OTI3ZTViZDMxNmU1NDIxNDdlMWQzOGEyMGQ4YTNhMjdmZjMwYzFlNTAxM2RjYjQ5ZWYzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE4OWVlYzdhNWYyM2JlYTZiNTQzMzkwZDJlYWM3YmExZDc5NTViNTFiMTI3NzA0ZjdmNDQ5YWQ4N2Y5NzQ0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY0OTgyNGQ0Nzk5MTViZTQwYjgzZGI3NTYyMDk5M2EwM2E1M2Y1N2U0NjY5ODQ1ZDcwNzg1YjU1YjdiNzA5ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cfb3d6d200d4228a43041b964a7ddce",
+      "statement": "The test npm script is `node --test \"test/**/*.test.js\"`, which runs every test file matching that glob with the Node built-in test runner; the glob is quoted so Node expands it rather than the shell.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L4-L7",
+          "version": "repo-lines-v1:sha256:d312b01e23440ae7f2c292b0e5eb817c346c0a2bb1edc8a2a235af19004836aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYTZiN2M3YWRjMTFjZTA5OGE0YTljZjc1MmViZDg1ZGQzZTU4YWMwZjhlODA0ZDkzMjljYWY5YjRhYmZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg5NmFjOTFkNzQ4OTI3ZTViZDMxNmU1NDIxNDdlMWQzOGEyMGQ4YTNhMjdmZjMwYzFlNTAxM2RjYjQ5ZWYzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE4OWVlYzdhNWYyM2JlYTZiNTQzMzkwZDJlYWM3YmExZDc5NTViNTFiMTI3NzA0ZjdmNDQ5YWQ4N2Y5NzQ0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY0OTgyNGQ0Nzk5MTViZTQwYjgzZGI3NTYyMDk5M2EwM2E1M2Y1N2U0NjY5ODQ1ZDcwNzg1YjU1YjdiNzA5ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5e04d0d396d4d269177756176600170",
+      "statement": "Passing the test/ directory directly to node --test is not a supported form; Node treats it as a module path and reports a failing test named test, so the glob form must be kept in the test script.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L6-L6",
+          "version": "repo-lines-v1:sha256:34833d5949c03a40ca952491610a6659644b3aa466362f799020dbf1981547db:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkwZWNjNWE4NTM5ZDk0YzkxZjI3MTQzYmU5MTM0Nzk5Njk3YWMxOTBiMDg0ODBjZDY2ZmI1NzdlMDUzY2QxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNjYzg3ZTIxOGJlMWVjMzMwNmVkYTdmMzRhYTVmNTQ5MGY3ZDRiOWU3OTFmMzExODM3MTg2YjcyZjViODg3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae30ee07aa4849d798ce79f82973551e",
+      "statement": "The repository's only unit test is the single case 'the canary sings' in test/canary.test.js, which asserts that 1 + 1 strictly equals 2 using node:test and node:assert.",
+      "evidence": [
+        {
+          "resource": "repo://test/canary.test.js#L1-L6",
+          "version": "repo-lines-v1:sha256:2c7950b26dbe56072a3d742b95500690463713f27946341a1d6e13f172bc7758:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2MTE1NmEyNzY4ODk5YWY5YzA4NGFjMTEwYmFjZGIxNmM2ODY2Nzk3N2Y2ZDc2OTRlMTczNWIxNGFlNzM4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b90c85c299e48c68862ff9898cbeae2",
+      "statement": "The test suite has no fixtures, mocks, or external services, and any new *.test.js file under test/ is discovered automatically by the glob without configuration changes.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L6-L6",
+          "version": "repo-lines-v1:sha256:34833d5949c03a40ca952491610a6659644b3aa466362f799020dbf1981547db:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkwZWNjNWE4NTM5ZDk0YzkxZjI3MTQzYmU5MTM0Nzk5Njk3YWMxOTBiMDg0ODBjZDY2ZmI1NzdlMDUzY2QxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNjYzg3ZTIxOGJlMWVjMzMwNmVkYTdmMzRhYTVmNTQ5MGY3ZDRiOWU3OTFmMzExODM3MTg2YjcyZjViODg3ZCJ9"
+        },
+        {
+          "resource": "repo://test/canary.test.js#L1-L6",
+          "version": "repo-lines-v1:sha256:2c7950b26dbe56072a3d742b95500690463713f27946341a1d6e13f172bc7758:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2MTE1NmEyNzY4ODk5YWY5YzA4NGFjMTEwYmFjZGIxNmM2ODY2Nzk3N2Y2ZDc2OTRlMTczNWIxNGFlNzM4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a46b10bb50614441ba3eadf9ab7eabfa",
+      "statement": "The package declares no dependencies, so no install step is required; the Dependabot configuration covers only the github-actions ecosystem, with a bun entry left commented out until the first real JavaScript dependency is introduced.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L15",
+          "version": "repo-lines-v1:sha256:af2622a996f9d221c0e23d5226280751acece59954992d1ef4dd266652b2c15c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNDlhNTdjODIzZjlmZGNhYmE4MWQ5YjMyMzFjMzFmMmMyOWIwN2Q0YmQ5NzZkMWM3ZDlhZmQwNDdhODg5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzZkMzIzZDMzZDU4NzY5NDgyNTgwMDhmOTY2ODMxNDdlZWUxZjcxMTg5OWEzZjZlYTZiYTE3OTNlNjk0MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L1-L10",
+          "version": "repo-lines-v1:sha256:b55436d30c02813d10ee8a6f660702b9cb85df8f5be2e6712a4bc1bbe16a5374:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22a30a36011a49069e2cdfe7239da2ab",
+      "statement": "The CI caller workflow psd-ci.yml triggers only on pull_request and delegates to a reusable workflow pinned at an external repository; the job internals are not defined in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L10",
+          "version": "repo-lines-v1:sha256:6f3c5a225f07d2756ae3fb436e9a397406aa6e3431bd097153e47f093193e4f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2M2MwNTQ2MWZkMWM1MzI0YjJmNzkwN2M0ZWE5OTRkNTgwYjlkYjI5ZDcyMTdjODIzMDRiNWZhOGU4NmJmMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:14:49.957Z"
+  }
+}

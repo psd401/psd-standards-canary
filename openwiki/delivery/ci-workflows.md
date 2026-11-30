@@ -1,89 +1,119 @@
 ---
 type: Delivery Workflow
-title: CI workflow callers
-description: How the six GitHub Actions caller workflows in psd-standards-canary (psd-ci, license-check, openwiki-update, security-scan, claude-review, dependabot-auto-merge) are triggered, what permissions and concurrency they set, and how each delegates to a reusable workflow in PSD401/.github that is not stored in this repository. Covers the Dependabot auto-merge caller, which is pinned to the v1.10.0 reusable release while the other six callers pin v1.0.0.
-tags: [ci, github-actions, reusable-workflows, triggers, permissions, security-scan, claude-review, dependabot, auto-merge]
-timestamp: 2026-11-20T23:58:31Z
-openwiki:
-  roles: [delivery, operations]
-  change_kinds: [workflow-trigger, reusable-workflow-delegation, permissions, required-check-shim, auto-merge]
-  source_paths: [.github/workflows/psd-ci.yml, .github/workflows/license-check.yml, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml, .github/workflows/dependabot-auto-merge.yml]
-  symbols: [jobs.psd-ci, jobs.license-check, jobs.openwiki, jobs.security-scan, jobs.claude-review, jobs.claude-review-dependabot, jobs.auto-merge]
-  test_paths: []
-  invariants: ["psd-ci runs on pull_request and on push to main only.", "license-check runs on pull_request only.", "openwiki-update holds contents: write and pull-requests: write and serializes runs in the openwiki concurrency group.", "security-scan runs on pull_request, push to main, a weekly Monday 09:00 UTC cron, and workflow_dispatch, with contents: read only and no secrets: inherit.", "claude-review runs on pull_request types opened, synchronize, ready_for_review, and reopened, skips the dependabot[bot] actor, and requests id-token: write.", "claude-review-dependabot runs only for the dependabot[bot] actor, has no permissions, and reports the same claude-review check name so the required context is satisfied.", "openwiki-update forwards only BEDROCK_API_KEY and PSD_AUTOMATION_APP_PRIVATE_KEY by name, not secrets: inherit.", "claude-review forwards only BEDROCK_API_KEY by name, not secrets: inherit.", "dependabot-auto-merge runs on every pull_request event, runs its job only for the dependabot[bot] actor, has top-level permissions: {}, and grants contents: write and pull-requests: write only at job level.", "Six of the seven uses: refs point to PSD401/.github v1.0.0 commit 1aa5f5351a78b15f5c71668037f5d35b9613ae41; the dependabot-auto-merge ref points to v1.10.0 commit 6e5e24ce26be55aebe0b786f4190cda409d4d33a.", "Every uses: ref is a full 40-character commit SHA with a same-line # vX.Y.Z comment.", "claude-review-dependabot delegates to reusable-claude-review-skip.yml at the same v1.0.0 SHA, not to the review reusable."]
-  validation_commands: ["git diff --check -- .github/workflows", "grep -rn 'uses:' .github/workflows (every ref should be a 40-hex SHA with a same-line # vX.Y.Z comment)", "Verify changes with a pull request run in GitHub Actions; no local runner is defined in this repository."]
+title: CI and automation workflows
+description: Reference for the five GitHub Actions caller workflows in psd-standards-canary, covering triggers, permissions, concurrency, secret forwarding, the claude-review required-check shim, and the PSD401/.github reusable workflows each one delegates to.
+tags: [ci, github-actions, reusable-workflows, triggers, permissions, secrets, concurrency, required-checks, claude-review, dependabot, auto-merge]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:14:49.957Z
+sources:
+  - id: openwiki-source-a2f4abc06f837a45024baadd
+    resource: repo://.github/workflows/claude-review.yml
+  - id: openwiki-source-0767dcdcf3570ba72e794f9b
+    resource: repo://.github/workflows/dependabot-auto-merge.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:14:49.957Z" }
 ---
 
-# CI workflow callers
+# CI and automation workflows
 
-All six workflows in `.github/workflows/` are thin callers. None of them defines build, test, license, scan, review, or merge steps itself. Each job `uses:` a reusable workflow from the organization repository `PSD401/.github`, pinned to a full commit SHA. Six pin to the `v1.0.0` release (`1aa5f53…`). The Dependabot auto-merge caller pins to the `v1.10.0` release (`6e5e24ce…`), so it is the one ref on a different release line. Two pass `secrets: inherit` (`psd-ci`, `license-check`). The OpenWiki and Claude review callers each pass named secrets only: OpenWiki passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`, and Claude review passes `BEDROCK_API_KEY`. The security scan and the Dependabot auto-merge caller pass no secrets. The behavior that actually runs in CI therefore lives outside this repository; this page documents only what the callers declare.
+The repository's `.github/workflows/` directory holds five caller workflows. None of them defines build, test, scan, review, or merge steps. Each job `uses:` a reusable workflow from the organization repository `PSD401/.github`, pinned to a full commit SHA with a same-line `# vX.Y.Z` comment. The reusable workflows are not stored in this repository, so their steps, the checks they report, and the effects of the inputs and secrets passed to them cannot be verified here. That is an evidence gap: this page documents only what the callers declare.
 
 ```mermaid
 flowchart TD
-  PR["Pull request"] --> LC["license-check.yml"]
-  PR --> CI["psd-ci.yml"]
+  PR["Pull request"] --> CI["psd-ci.yml"]
   PR --> SS["security-scan.yml"]
   PR --> CR["claude-review.yml"]
-  PR --> DAM["dependabot-auto-merge.yml (Dependabot actor only)"]
-  PUSH["Push to main"] --> CI
-  PUSH --> OW["openwiki-update.yml"]
-  PUSH --> SS
-  CRON["Weekly schedule Monday 08:00 UTC"] --> OW
-  SCAN["Weekly schedule Monday 09:00 UTC"] --> SS
-  MANUAL["Manual workflow_dispatch"] --> OW
+  PR --> DAM["dependabot-auto-merge.yml"]
+  PUSH["Push to main"] --> SS
+  CRON8["Cron Monday 08:00 UTC"] --> OW["openwiki-update.yml"]
+  CRON9["Cron Monday 09:00 UTC"] --> SS
+  MANUAL["workflow_dispatch"] --> OW
   MANUAL --> SS
-  CI --> RCI["reusable-psd-ci.yml at PSD401 .github v1.0.0"]
-  LC --> RLC["reusable-license-check.yml at PSD401 .github v1.0.0"]
-  OW --> ROW["reusable-openwiki.yml at PSD401 .github v1.0.0"]
-  SS --> RSS["reusable-security-scan.yml at PSD401 .github v1.0.0"]
-  CR --> RCR["reusable-claude-review.yml at PSD401 .github v1.0.0"]
-  DAM --> RDAM["reusable-dependabot-auto-merge.yml at PSD401 .github v1.10.0"]
+  CI --> RCI["reusable-psd-ci.yml"]
+  OW --> ROW["reusable-openwiki.yml"]
+  SS --> RSS["reusable-security-scan.yml"]
+  CR --> RCR["reusable-claude-review.yml for non-Dependabot actors"]
+  CR --> RCS["reusable-claude-review-skip.yml for Dependabot actors"]
+  DAM --> RDAM["reusable-dependabot-auto-merge.yml for Dependabot actors"]
 ```
 
-Caption: triggers for each caller workflow and the external reusable workflow each one delegates to.
+Caption: triggers for each caller workflow and the external reusable workflow each job delegates to. Push to `main` is a trigger only for the security scan in the current callers.
 
 ## Callers
 
-| Workflow | Triggers | Delegates to | Extra settings |
-|---|---|---|---|
-| `psd-ci.yml` (name `CI`, job `psd-ci`) | `pull_request`; `push` on `main` | `PSD401/.github/.github/workflows/reusable-psd-ci.yml@1aa5f53…` (`v1.0.0`) | `secrets: inherit` |
-| `license-check.yml` (name `License`, job `license-check`) | `pull_request` only | `PSD401/.github/.github/workflows/reusable-license-check.yml@1aa5f53…` (`v1.0.0`) | `secrets: inherit` |
-| `openwiki-update.yml` (name `OpenWiki Update`, job `openwiki`) | `workflow_dispatch`; `push` on `main`; cron `0 8 * * 1` | `PSD401/.github/.github/workflows/reusable-openwiki.yml@1aa5f53…` (`v1.0.0`) | `with: base_branch: main`; `secrets` passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY` by name; permissions and concurrency (below) |
-| `security-scan.yml` (name `Security Scan`, job `security-scan`) | `pull_request`; `push` on `main`; cron `0 9 * * 1`; `workflow_dispatch` | `PSD401/.github/.github/workflows/reusable-security-scan.yml@1aa5f53…` (`v1.0.0`) | top-level and job `permissions: contents: read`; no `secrets` key, so no `secrets: inherit` |
-| `claude-review.yml` (name `Claude Review`, job `claude-review`) | `pull_request` types `opened`, `synchronize`, `ready_for_review`, `reopened` | `PSD401/.github/.github/workflows/reusable-claude-review.yml@1aa5f53…` (`v1.0.0`) | job `permissions`: `contents`, `pull-requests`, `issues` read and `id-token: write`; `if` skips `dependabot[bot]`; `secrets` passes only `BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}` |
-| `claude-review.yml` job `claude-review-dependabot` (reports check name `claude-review`) | `pull_request` (same file); runs only when the actor is `dependabot[bot]` | `PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@1aa5f53…` (`v1.0.0`) | `permissions: {}`; no secrets; exists so the required `claude-review` context is reported on Dependabot pull requests |
-| `dependabot-auto-merge.yml` (name `Dependabot auto-merge`, job `auto-merge`) | `pull_request` (no `types` filter); the job runs only when `github.event.pull_request.user.login` is `dependabot[bot]` | `PSD401/.github/.github/workflows/reusable-dependabot-auto-merge.yml@6e5e24ce26be55aebe0b786f4190cda409d4d33a` (`# v1.10.0`, not `v1.0.0`) | top-level `permissions: {}`; job `permissions`: `contents: write`, `pull-requests: write`; `with: merge_method: squash`; no `secrets` key |
+| Workflow (name) | Triggers | Job and reusable target | Permissions | Secrets and inputs |
+|---|---|---|---|---|
+| `psd-ci.yml` (`CI`) | `pull_request` only | job `psd-ci` calls `reusable-psd-ci.yml` | top-level `contents: read` | none declared; no `secrets` key |
+| `openwiki-update.yml` (`OpenWiki Update`) | `workflow_dispatch`; cron `0 8 * * 1` | job `openwiki` calls `reusable-openwiki.yml` | job `contents: write`, `pull-requests: write` | `with: base_branch: main`; two named secrets |
+| `security-scan.yml` (`Security Scan`) | `pull_request`; `push` on `main`; cron `0 9 * * 1`; `workflow_dispatch` | job `security-scan` calls `reusable-security-scan.yml` | top-level and job `contents: read` | none declared |
+| `claude-review.yml` (`Claude Review`), job `claude-review` | `pull_request` types `opened`, `synchronize`, `ready_for_review`, `reopened` | calls `reusable-claude-review.yml`; guarded by `github.actor != 'dependabot[bot]'` | job `contents: read`, `pull-requests: read`, `issues: read`, `id-token: write` | one named secret, `BEDROCK_API_KEY` |
+| `claude-review.yml`, job `claude-review-dependabot` (check name `claude-review`) | same `pull_request` trigger | calls `reusable-claude-review-skip.yml`; guarded by `github.actor == 'dependabot[bot]'` | `permissions: {}` | none |
+| `dependabot-auto-merge.yml` (`Dependabot auto-merge`), job `auto-merge` | `pull_request` (no `types` filter) | calls `reusable-dependabot-auto-merge.yml`; guarded by `github.event.pull_request.user.login == 'dependabot[bot]'` | top-level `permissions: {}`; job `contents: write`, `pull-requests: write` | `with: merge_method: squash`, `psd_reusable_pins: true`; no `secrets` key |
 
-## What the callers control
+Every reusable reference in the five callers points to `PSD401/.github` and is pinned as follows:
 
-- **Triggers.** `psd-ci` runs on both pull requests and pushes to `main`. `license-check` runs only on pull requests. The OpenWiki job runs on push to `main`, weekly, and on demand. `security-scan` runs on pull requests, pushes to `main`, a weekly Monday 09:00 UTC cron (one hour after the OpenWiki cron), and on demand. `claude-review` runs only on pull requests that are opened, receive a new push (`synchronize`), are marked ready for review, or are reopened.
-- **Claude review.** The job requests `id-token: write`, which is the caller's responsibility because the org default token is read-only and reusable workflows cannot elevate permissions. Its `if` skips Dependabot-triggered runs, since those cannot grant `id-token: write` to the reusable and would fail at startup; the file comment says the reusable also self-guards. Its secrets are scoped to the one key the reusable reads, `BEDROCK_API_KEY` (Claude on Amazon Bedrock). An earlier version used `secrets: inherit`, which handed the review job every org and repository secret; the commit that narrowed it cites the decision in `PSD401/.github#16`, which is also a commit-message claim. The `synchronize` type (commit `32dbc7c`) makes the review re-run after each push to a pull request, not only when the PR is opened, marked ready, or reopened. Per that commit message, a re-review posts only new or unresolved IMPORTANT findings and says which earlier findings are fixed. The same message says the review is a required check on production repos, but it never fails on its findings; the commit that added the workflow (`1e7081e`) describes it as posting one severity-tiered comment and not approving or blocking merges. These are commit-message claims; the reusable is not in this repository. The same message says OpenWiki-only pull requests are skipped, which is likewise not verifiable here.
-- **Dependabot auto-merge.** The workflow runs on every `pull_request` event, but its single job is guarded by `if: github.event.pull_request.user.login == 'dependabot[bot]'`, so human-authored pull requests skip it. The file comment says the reusable turns on auto-merge for Dependabot pull requests whose every update is a patch to a development dependency, citing `standards/04-security.md` rule 4 (a standards document not in this repository). The repository has no npm dependencies today, so whether any Dependabot pull request here ever matches that rule is not visible in this checkout. The job's `contents: write` and `pull-requests: write` are the only grants; the workflow sets `permissions: {}` at the top level and passes no secrets. Its `merge_method: squash` is the only `with:` input. The caller is pinned to the `v1.10.0` release commit `6e5e24ce…` with a `# v1.10.0` comment. A recent commit replaced an earlier pre-release branch pin, and the file header now describes the behavior and the `merge_method` choice rather than a canary run. Its release differs from the `v1.0.0` used by the other six reusable refs, so the two release lines coexist in this repository.
-- **Permissions (security scan).** `contents: read` at both the workflow and job level. It requests no write scopes, unlike the OpenWiki caller.
-- **Secrets (security scan).** The caller omits `secrets: inherit`, so no organization secrets are forwarded to the reusable scan. It can use only the token its job permissions grant. It is the only caller that forwards no secrets at all; whether the scan needs any is not visible here. Claude review forwards exactly one named secret, as described above. The Dependabot auto-merge caller also forwards no secrets.
-- **Permissions (OpenWiki only).** `contents: write` and `pull-requests: write`. The inline comment states the caller must grant these because the org default token is read-only.
-- **Secrets (OpenWiki only).** The caller passes exactly two named secrets, not `secrets: inherit` (commit `27c4745`, whose message says the reusable workflow reads only these two). `BEDROCK_API_KEY` is the model credential. `PSD_AUTOMATION_APP_PRIVATE_KEY` is the key for the psd-automation GitHub App that, per the commit message, opens and merges the docs pull request. Both the App role and the reusable's use of the key are commit-message claims; the reusable is not in this repository.
-- **Concurrency (OpenWiki only).** Group `openwiki` with `cancel-in-progress: true`. The workflow comment explains that several merges in a row would otherwise queue full regenerations, and only the last output survives.
-- **Action pinning.** Every `uses:` ref is pinned to a full 40-character commit SHA, not a branch. All seven refs carry a same-line `# vX.Y.Z` version comment: six name `v1.0.0`, and the Dependabot auto-merge caller names `v1.10.0` (see above). The reusable refs were previously `@main`; commit `f350896` moved all six release-pinned refs to the `v1.0.0` release commit (`1aa5f53…`) and removed the earlier `@main` and `zizmor: ignore[unpinned-uses]` comments. The commit message gives the reason: under `@main`, any merge in `PSD401/.github` ran immediately in every caller with this repository's permissions and secrets, and the org standard (`psd-dev-standards` standards/06 §4, per the commit message) requires SHA pins with Dependabot bumping them. Those are commit-message claims; the standard itself is not in this repository.
+- `psd-ci`, `openwiki-update`, `security-scan`, `claude-review` (both jobs) pin `bf041d7e251023502d143a5af3b19bdf449ac65c` with the comment `# v1.22.4`.
+- `dependabot-auto-merge` pins `fee7c33b6f3f1d4cb522d9a1241862da643d3874` with the comment `# v1.23.0`, a separate release line.
+
+The pinning policy and its rationale are described in [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md); this page does not repeat it.
+
+## Triggers and concurrency
+
+- **`psd-ci` runs on pull requests only.** The file comment says a check does not re-run after the merge, citing the runner-minute policy in `psd-dev-standards` standards/06 §4. The file therefore has no `push` trigger, so CI on `main` is not run by this caller.
+- **`openwiki-update` has no push trigger.** Its comment says that since `PSD401/.github` v1.2.1 the reusable skips push runs unless the caller passes `run_on_push: true`, so the weekly Monday run is what rebuilds the wiki. The caller does not pass that input. See [OpenWiki maintenance](../operations/openwiki-maintenance.md) for what the job does after it starts.
+- **`openwiki-update` serializes runs.** Its concurrency group is `openwiki` with `cancel-in-progress: true`. The comment explains that a manual run started during another would otherwise queue a second full regeneration, and only the last output survives.
+- **`security-scan` runs on pull requests, pushes to `main`, a Monday 09:00 UTC cron, and on demand.** The cron is one hour after the OpenWiki cron.
+- **`claude-review` runs only on the four pull request types listed above.** The `synchronize` type makes it re-run after each push to an open pull request. Removing that type changes how often the check runs.
+- **`dependabot-auto-merge` triggers on every `pull_request` event.** Only its job-level `if` limits it to Dependabot-authored pull requests, so human-authored pull requests skip the job.
+
+## Permissions and secret forwarding
+
+- **Default token scope.** The org default token is read-only, and a reusable workflow cannot elevate its caller's permissions. Callers that need writes or `id-token` must declare them. The OpenWiki and Claude review callers do so with inline comments saying exactly that.
+- **`openwiki-update`** grants `contents: write` and `pull-requests: write`. It forwards exactly two named secrets, `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`, and does not use `secrets: inherit`. The caller's own comments do not describe what either key is used for. The commit that narrowed the list, `27c4745`, says the reusable reads only these two; that statement is a commit-message claim, not verified code.
+- **`claude-review`** (the main job) grants `id-token: write` for the Bedrock-backed review and forwards only `BEDROCK_API_KEY`. The file comment says the Dependabot guard is needed because a Dependabot-triggered caller cannot grant `id-token: write` to the reusable, which fails at startup; the reusable also self-guards according to that comment.
+- **`security-scan`** runs with `contents: read` at both levels and declares no `secrets`, so no organization secrets are forwarded. Whether the scan needs any is not visible here.
+- **`dependabot-auto-merge`** sets `permissions: {}` at the top level, grants `contents: write` and `pull-requests: write` only on the job, and declares no secrets. Whether those job-level writes succeed for Dependabot-triggered runs depends on the token GitHub grants to those runs; that behavior is not in this repository.
+- **`psd-ci`** declares only `contents: read` and no secrets.
+
+## Required-check shim for Dependabot pull requests
+
+`claude-review.yml` has two jobs that can report the same check. The main job `claude-review` is skipped for `dependabot[bot]` actors, which would leave no `claude-review` result on Dependabot pull requests. Its companion job `claude-review-dependabot` has `name: claude-review` and `permissions: {}`, runs only for `dependabot[bot]`, and calls the no-op `reusable-claude-review-skip.yml`. The file comment says production repositories require a `claude-review / claude-review` check, so this job makes that required context report on Dependabot pull requests without reviewing them.
+
+Changing the main job's `name` or the shim's `name` breaks that mapping. Branch protection and required checks are configured outside this repository, so the required context names are not verifiable here.
+
+## Dependabot auto-merge scope
+
+The `dependabot-auto-merge.yml` header describes the intended scope: the reusable enables auto-merge for Dependabot pull requests whose every update is a patch to a development dependency, or a patch or minor bump of the shared workflows in `PSD401/.github`, citing `standards/04-security.md` rule 4. GitHub then merges once required checks pass, and other pull requests wait for a person. That standards document is not in this repository, and the reusable that enforces the rule is not inspectable here. The repository declares no npm dependencies, so whether any Dependabot pull request in this checkout matches the rule is not visible. The caller passes `merge_method: squash` and `psd_reusable_pins: true`; the meaning of `psd_reusable_pins` is defined only by the reusable workflow, which is not in this repository.
+
+<!-- openwiki: broken internal link [../workflows/dependabot-pull-request-lifecycle.md] file "../workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+The end-to-end path from a Dependabot update to a merge is covered in [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md) and [Dependency updates](../operations/dependency-updates.md).
 
 ## Boundaries and gaps
 
-- The reusable workflows are not in this repository. Their steps, the checks they report, and the auto-merge behavior (including `reusable-dependabot-auto-merge.yml` at `v1.10.0`, which is not visible here) are not inspectable here. The OpenWiki caller's commit message says `auto_merge` uses the reusable default (`true`) so that docs pull requests limited to `openwiki/` merge themselves. Treat that as a commit-message claim, not verified code. The same applies to `reusable-security-scan.yml`, whose scanners and reporting are unverified here; commit `f350896` says the security-scan reusable will fail any unpinned `uses:` ref once its next release lands (`PSD401/.github#30`), so the SHA pin is required there too. Because the auto-merge job requests write scopes on a Dependabot-authored pull request, whether those writes succeed depends on the token GitHub grants to Dependabot-triggered runs; that behavior is not in this repository and is unverified here.
-- Nothing in this repository runs the callers' results locally. The only local checks are the package scripts described in [Build and test](build-and-test.md).
-- `psd-ci` also runs on `push` to `main`, where a failure is not surfaced by a pull request check. Commit `a4bcab1` reports that CI on `main` had failed since `4abcead` without being noticed, because the canary gets few pushes and no failure alert covers push-triggered CI.
+- The reusable workflows are not in this repository. Their steps, the checks they report, their scanners, their review behavior, and their auto-merge logic are unverified here.
+- Nothing in this repository runs the callers locally. The only local checks are the package scripts described in [Build and test](build-and-test.md), and `git diff --check -- .github/workflows` for whitespace. Semantic validation happens only when GitHub Actions parses the files.
+- Other repository pages may still describe a `license-check.yml` caller or a push trigger for `psd-ci`. No `license-check.yml` exists in this checkout, and the current `psd-ci.yml` declares `pull_request` only.
 
 ## Change guidance
 
-- Changing a trigger or permission: edit only the caller file, and keep the job name stable if branch protection or required checks refer to it. Verify with a pull request run in GitHub Actions; there is no local runner.
-- Changing a reusable pin (for example moving the `v1.0.0` SHA to a newer release): this crosses into the org's propagation policy. Keep the full SHA and its same-line `# vX.Y.Z` comment together, and keep the six `v1.0.0` reusable refs on one commit; the Dependabot auto-merge caller is pinned separately. Do not reintroduce `@main`; the org standard requires SHA pins, and the commit that added them says `@main` let any upstream merge run at once in every caller. Escalate rather than changing the pin in a single repository.
-- Changing `openwiki-update.yml` secrets: keep the explicit two-name list. Adding a secret means the reusable workflow needs it; widening back to `secrets: inherit` exposes every org and repository secret to the docs job, which the commit `27c4745` removed on purpose.
-- Changing `dependabot-auto-merge.yml`: keep the `dependabot[bot]` actor guard on the job, since it is the only thing that limits merging to Dependabot pull requests. Keep the top-level `permissions: {}` and the job-level write grants together; widening either, or adding `secrets`, changes what an automatic merge can touch. Moving the `6e5e24ce…` pin to another release changes which reusable behavior runs, so confirm with the `PSD401/.github` owners first. Keep the `# v1.10.0` comment in sync with the SHA.
-- Changing `security-scan.yml` permissions or adding `secrets: inherit`: the scan currently runs read-only and without forwarded secrets. Widening either is a policy change to confirm against the reusable workflow before merging.
-- Changing `claude-review.yml`: keep the Dependabot `if` guard, since removing it reintroduces the startup failure described in the file comment. Keep `claude-review-dependabot` in step with the main job: its job name must stay `claude-review`, or the Dependabot required context disappears. Its shim job references `reusable-claude-review-skip.yml` at the same `v1.0.0` SHA as the main job; the earlier PR-branch pin was removed. Keep the explicit `BEDROCK_API_KEY` pass-through; switching back to `secrets: inherit` widens the review job to every org and repository secret. Its trigger types include `synchronize`, so each push to an open PR re-runs the review; removing that type changes how often the check runs. Commit `32dbc7c` says the review is a required check on production repos, so changes to its trigger, guard, or failure behavior affect merges and should be confirmed with the org workflow owners.
-- Validation before pushing: `git diff --check -- .github/workflows` is the narrowest local check available for whitespace; semantic validation happens only when Actions runs.
+- **Triggers and permissions.** Edit only the caller file. Keep job names stable where branch protection or required checks refer to them, and verify with a pull request run, since there is no local runner.
+- **Reusable pins.** Keep each full SHA and its same-line `# vX.Y.Z` comment together. The six `v1.22.4` refs should stay on one commit, and the Dependabot auto-merge caller is pinned separately on `v1.23.0`. Moving a pin changes which reusable behavior runs, so confirm with the `PSD401/.github` owners rather than changing a single repository in isolation. Do not reintroduce a branch ref such as `@main`.
+- **OpenWiki secrets.** Keep the explicit two-name list. Widening to `secrets: inherit` exposes every organization and repository secret to the documentation job.
+- **Dependabot auto-merge.** Keep the `dependabot[bot]` guard on the job, since it is the only check that limits merges to Dependabot pull requests. Keep `permissions: {}` at the top level together with the job-level write grants. Adding `secrets` or widening either permission changes what an automatic merge can touch.
+- **Claude review.** Keep the Dependabot `if` guard on the main job, and keep the shim job named `claude-review`. Keep the explicit `BEDROCK_API_KEY` pass-through. Removing the `synchronize` type changes how often the check runs.
+- **Security scan.** The scan currently runs read-only with no forwarded secrets. Widening its permissions or adding `secrets: inherit` is a policy change to confirm against the reusable workflow before merging.
 
 ## Related
 
+- [Architecture overview](../architecture/overview.md) for how these callers fit the enforcement-testing purpose of the repository.
 - [OpenWiki maintenance](../operations/openwiki-maintenance.md) for what the OpenWiki job does after it starts.
-- [Dependency updates](../operations/dependency-updates.md) for how Dependabot keeps the `uses:` action versions current and how the Dependabot auto-merge caller fits that path.
-- [Architecture overview](../architecture/overview.md) for how these callers fit the enforcement-testing purpose.
+- [Dependency updates](../operations/dependency-updates.md) for how Dependabot keeps the `uses:` references current.
+<!-- openwiki: broken internal link [../workflows/dependabot-pull-request-lifecycle.md] file "../workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+- [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md) for the end-to-end Dependabot path.
+- [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md) for the pinning policy.

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:0f74d90c7c3f1bb0d0cee9e6eb912450117415d0144a2d0971092bf592d5ec1c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1744059-df21-4640-b945-5f14ab931a53",
+      "gitHead": "5f16bdf2ac5074292073301bbb83bb4a7fd6e9ae",
+      "sourceFingerprint": "sha256:31dbbc77a763030f48a4ecb5c65e77af824259977959656b243850ea4b84826a"
+    },
+    "/openwiki/concepts/sha-pinned-reusable-workflows.md": {
+      "pageVersion": "sha256:f13d8a55a92de68c9ea142124680942a2eda05bb18a487292f349bdf193b6bce",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1744059-df21-4640-b945-5f14ab931a53",
+      "gitHead": "5f16bdf2ac5074292073301bbb83bb4a7fd6e9ae",
+      "sourceFingerprint": "sha256:31dbbc77a763030f48a4ecb5c65e77af824259977959656b243850ea4b84826a"
+    },
+    "/openwiki/delivery/build-and-test.md": {
+      "pageVersion": "sha256:046eea1e20d6d10746e03d89ac9e7a296b374028ba45708266fdb4babe83ba23",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1744059-df21-4640-b945-5f14ab931a53",
+      "gitHead": "5f16bdf2ac5074292073301bbb83bb4a7fd6e9ae",
+      "sourceFingerprint": "sha256:31dbbc77a763030f48a4ecb5c65e77af824259977959656b243850ea4b84826a"
+    },
+    "/openwiki/delivery/ci-workflows.md": {
+      "pageVersion": "sha256:43fbb975dabcc8cae2da5ad661fc8017a903913a7b479f8d557d728a2dffd26b",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1744059-df21-4640-b945-5f14ab931a53",
+      "gitHead": "5f16bdf2ac5074292073301bbb83bb4a7fd6e9ae",
+      "sourceFingerprint": "sha256:31dbbc77a763030f48a4ecb5c65e77af824259977959656b243850ea4b84826a"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:ffe28b8824e9999d67ea88a9e876ee5dbc36af5f322c1330b82f553ade4e8032",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "f1744059-df21-4640-b945-5f14ab931a53",
+      "gitHead": "5f16bdf2ac5074292073301bbb83bb4a7fd6e9ae",
+      "sourceFingerprint": "sha256:31dbbc77a763030f48a4ecb5c65e77af824259977959656b243850ea4b84826a"
+    }
+  }
+}
