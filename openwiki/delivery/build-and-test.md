@@ -1,22 +1,34 @@
 ---
 type: Delivery Reference
 title: Build and test scripts
-description: The two npm scripts (build and test) in psd-standards-canary, the single node:test unit test, the glob fix that made test discovery work on current Node, and the narrow commands to validate changes.
+description: The two npm scripts (build and test) in psd-standards-canary, the single node:test unit test, why the test script must pass a quoted glob to node --test rather than a directory, and the narrow commands to validate changes.
 tags: [build, test, node-test, npm-scripts, ci]
-timestamp: 2026-10-08T05:35:32Z
 openwiki:
   roles: [delivery, testing]
   change_kinds: [test-script, build-script, node-test]
   source_paths: [package.json, test/canary.test.js]
   symbols: [scripts.build, scripts.test, the canary sings]
   test_paths: [test/canary.test.js]
-  invariants: ["The test script must pass a quoted glob to node --test; Node 21+ no longer accepts a directory path.", "The build script performs no compilation and only prints build ok.", "There are no dependencies, so no install step is required."]
+  invariants: ["The test script must pass a quoted glob to node --test; passing the test/ directory is not a supported form.", "The build script performs no compilation and only prints build ok.", "There are no dependencies, so no install step is required."]
   validation_commands: ["node --test test/canary.test.js", "node --test \"test/**/*.test.js\"", "node -e \"console.log('build ok')\""]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:14:49.957Z
+sources:
+  - id: openwiki-source-79b37831c9c81206da1d88ec
+    resource: repo://.github/dependabot.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-eaf7e320f072b6a34ace8604
+    resource: repo://test/canary.test.js
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:14:49.957Z" }
 ---
 
 # Build and test scripts
 
-The repository has no compiled output and no runtime code. Its delivery surface is two scripts in `package.json` and one unit test. They are the only checks this repository defines locally; what CI runs on top of them is defined by the external reusable workflows. For how CI invokes the repository, see [CI workflows](ci-workflows.md).
+The repository has no compiled output and no runtime code. Its delivery surface is two scripts in `package.json` and one unit test. They are the only checks this repository defines locally. The CI caller in `.github/workflows/psd-ci.yml` runs on `pull_request` only and delegates to a reusable workflow whose job internals live outside this repository, so this page does not describe what that reusable job runs beyond the caller. For how CI invokes the repository, see [CI workflows](ci-workflows.md).
 
 ## Scripts
 
@@ -25,23 +37,12 @@ The repository has no compiled output and no runtime code. Its delivery surface 
 | `build` | `node -e "console.log('build ok')"` | Prints `build ok` and exits 0. Nothing is compiled or bundled. |
 | `test` | `node --test "test/**/*.test.js"` | Runs every file matching `test/**/*.test.js` with the Node built-in test runner. |
 
-The `test` glob is quoted so Node expands it, not the shell. Passing the directory `test/` directly fails: `node --test test/` treats the directory as a module path and reports `Cannot find module '.../test'` as a failing test named `test`. This was reproduced on Node v22.23.3 during this wiki update (exit 1). Commit `a4bcab1` (which carries the "Fix test script" change) switched the script from `node --test test/` to the glob form on `main`; before that fix, CI on `main` had been failing since commit `4abcead`. A side branch, `origin/canary/test-pr`, holds a different attempt (commit `06d5b1b`) that changed the script to bare `node --test`; that change is not in `main`'s history.
+The `test` glob is quoted so that Node expands it rather than the shell. Passing the directory `test/` directly is not a supported form: `node --test test/` treats the directory as a module path and fails with `Cannot find module '.../test'`, reported as a failing test named `test`. Keep the glob form when editing the script.
 
 ## Test suite
 
-- `test/canary.test.js` contains one case, `the canary sings`, which asserts `1 + 1` strictly equals `2`. It uses `node:test` `test` and `node:assert`.
-- The suite has no fixtures, mocks, or external services. Adding a test means adding a `*.test.js` file under `test/`; the glob picks it up automatically.
-
-## Verified behavior
-
-Checked during this wiki run on Node v22.23.3:
-
-- `node --test "test/**/*.test.js"` reports `tests 1`, `pass 1`, `fail 0`, exit 0.
-- `node --test test/canary.test.js` passes the same single case.
-- `node -e "console.log('build ok')"` prints `build ok` and exits 0.
-- `node --test test/` exits 1 with a failing `test` case (the directory-argument failure described above).
-
-Commit `a4bcab1`'s message records an earlier result: on Node v24.5.0, `node --test test/` reported a phantom failing test named `test` even though the single real test passed. That form is no longer used; keep the glob form.
+- `test/canary.test.js` contains one case, `the canary sings`, which asserts `1 + 1` strictly equals `2`. It uses `test` from `node:test` and `node:assert`.
+- The suite has no fixtures, mocks, or external services. Adding a test means adding a `*.test.js` file under `test/`; the glob in the `test` script picks it up without any configuration change.
 
 ## Validation for changes
 
@@ -51,14 +52,14 @@ Use the narrowest command that covers the change:
 2. Changing test discovery or the `test` script: `node --test "test/**/*.test.js"` (this is exactly what `npm test` runs).
 3. Changing the `build` script: `node -e "console.log('build ok')"`.
 
-Environment note: in the sandbox used for this run, `npm run build` and `npm test` failed with `/usr/bin/env: 'node': No such file or directory` even though `node` exists at `/usr/local/bin/node`. Run the underlying commands directly when `npm` is unavailable. This is an environment issue, not a repository defect.
+If `npm` is unavailable in the environment, run the underlying commands above directly.
 
 ## Scope boundaries
 
-- No install step is needed. Do not add a lockfile or dependency unless the first real dependency is being introduced; the Dependabot bun entry is tied to that event. See [Dependency updates](../operations/dependency-updates.md).
-- Failure output from `node --test` is complete by default; there is no quieter flag wired into the scripts.
+- No install step is needed because `package.json` declares no dependencies. Do not add a lockfile or dependency casually. The Dependabot configuration currently covers only the `github-actions` ecosystem; a commented-out `bun` entry in `.github/dependabot.yml` is meant to be added together with the first real JavaScript dependency. See [Dependency updates](../operations/dependency-updates.md).
 
 ## Related
 
 - [Architecture overview](../architecture/overview.md) for how the scripts fit the repository.
-- [CI workflows](ci-workflows.md) for which events trigger the reusable checks that run these scripts.
+- [CI workflows](ci-workflows.md) for which events trigger the reusable checks.
+- [Quickstart](../quickstart.md) for getting started with the repository.

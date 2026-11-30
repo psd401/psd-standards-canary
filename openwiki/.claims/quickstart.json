@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ffe28b8824e9999d67ea88a9e876ee5dbc36af5f322c1330b82f553ade4e8032",
+  "claims": [
+    {
+      "id": "claim_e4a30bb9197245e0904fabd930c8ffbe",
+      "statement": "The repository is a public, throwaway PSD401 canary whose stated purpose is to test the PSD401 enforcement stack (rulesets, required checks, secret scanning, Actions policy); its code is intentionally minimal and breaking it on purpose is in scope.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:41408d9ba58347a8611e834f45ab6e47452c3ddb846d0df4b0051f261338b5de"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea58c95267034100b01caa13c58a0c57",
+      "statement": "The root package is a private Node package with exactly two npm scripts: build runs node -e \"console.log('build ok')\" and test runs node --test \"test/**/*.test.js\"; the package declares no dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:b55436d30c02813d10ee8a6f660702b9cb85df8f5be2e6712a4bc1bbe16a5374"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f46a9d8cc304591bec546acfa37aac3",
+      "statement": "The only unit test is a single node:test case, 'the canary sings', in test/canary.test.js asserting that 1 + 1 equals 2.",
+      "evidence": [
+        {
+          "resource": "repo://test/canary.test.js",
+          "version": "repo-file-v1:sha256:2c7950b26dbe56072a3d742b95500690463713f27946341a1d6e13f172bc7758"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d46a79772e341f18657e0acbab5f488",
+      "statement": "The .github/workflows directory contains five caller workflow files (CI, Claude Review, Dependabot auto-merge, OpenWiki Update, Security Scan) that define six jobs in total; no license-check workflow file exists, so no workflow calls a license check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:a30b8efb8813e9629247b466ad284a275aa2fe77e888cd9a73cf09ab2d284cf6"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:6f3c5a225f07d2756ae3fb436e9a397406aa6e3431bd097153e47f093193e4f2"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c6e5de49700485c9c7d6c51c1ebb5ab",
+      "statement": "Five caller uses references (psd-ci, both claude-review jobs, openwiki-update, security-scan) pin PSD401/.github reusable workflows to commit bf041d7e251023502d143a5af3b19bdf449ac65c with a same-line # v1.22.4 comment, while dependabot-auto-merge pins fee7c33b6f3f1d4cb522d9a1241862da643d3874 with # v1.23.0.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:a30b8efb8813e9629247b466ad284a275aa2fe77e888cd9a73cf09ab2d284cf6"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:6f3c5a225f07d2756ae3fb436e9a397406aa6e3431bd097153e47f093193e4f2"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be"
+        }
+      ]
+    },
+    {
+      "id": "claim_a519d2967a2a4a668da9e5667d642b79",
+      "statement": "The Claude Review workflow has a Dependabot guard: the claude-review job skips dependabot[bot] actors, and the claude-review-dependabot job with the same check name calls a no-op skip reusable so the required claude-review context still reports on Dependabot pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa7688deba174eb28fb95ef42a568ae3",
+      "statement": "The Dependabot configuration covers only the github-actions ecosystem on a weekly schedule; the bun ecosystem entry is intentionally absent because the canary has no dependencies and therefore no bun.lock, which would otherwise produce missing-lockfile errors.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:af2622a996f9d221c0e23d5226280751acece59954992d1ef4dd266652b2c15c"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:b55436d30c02813d10ee8a6f660702b9cb85df8f5be2e6712a4bc1bbe16a5374"
+        }
+      ]
+    },
+    {
+      "id": "claim_61b57d5bc67b45a090a2278c49dcb1c0",
+      "statement": "The OpenWiki Update workflow runs only on manual dispatch and a Monday 08:00 UTC schedule (no push trigger), and uses the concurrency group openwiki with cancel-in-progress so only the latest regeneration run survives.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:a30b8efb8813e9629247b466ad284a275aa2fe77e888cd9a73cf09ab2d284cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_1db87708a9664064ac3dd5df48c8cf33",
+      "statement": "AGENTS.md treats the openwiki tree as optional just-in-time context rather than required startup reading, says to treat source and tests as authoritative, and says generated OpenWiki pages should not be hand-edited unless explicitly asked.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:14:49.957Z"
+  }
+}
