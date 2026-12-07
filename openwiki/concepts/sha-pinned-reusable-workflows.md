@@ -5,7 +5,7 @@ description: The repository rule that every uses reference in .github/workflows 
 tags: [github-actions, reusable-workflows, supply-chain, dependabot, sha-pinning, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:14:49.957Z
+    at: 2026-12-07T08:13:42.307Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:14:49.957Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:13:42.307Z" }
 ---
 
 # SHA-pinned reusable workflows
@@ -40,7 +40,7 @@ uses: PSD401/.github/.github/workflows/<reusable>.yml@<40-character commit SHA> 
 - The same line carries a `# vX.Y.Z` comment naming the release that SHA corresponds to.
 - The reusable workflows come from `PSD401/.github` releases. The repository contains no `uses:` lines that point to a branch or to a local path in the files found by the search below.
 
-The commit history explains the reason for the rule. Per the commit messages cited in [CI workflows](../delivery/ci-workflows.md), an earlier `@main` ref meant that any merge in `PSD401/.github` ran immediately in every caller, with this repository's permissions and secrets. The organization standard that the commit messages cite requires SHA pins, with Dependabot bumping them. Those cited standards are not stored in this repository, so the requirement is recorded here as stated by the commit messages, not verified against the standard.
+The rationale comes from commit messages, as summarized in [CI workflows](../delivery/ci-workflows.md): an earlier `@main` ref meant that any merge in `PSD401/.github` ran immediately in every caller, with this repository's permissions and secrets. The same messages say an organization standard requires SHA pins, with Dependabot bumping them. Git metadata is not available in this checkout, and the cited standard is not stored in this repository, so both statements are recorded as the commit messages give them and are not verified here.
 
 ## Current pins
 
@@ -55,7 +55,7 @@ The current `uses:` lines, as found in the workflow files, are:
 | `security-scan.yml` | `security-scan` | `reusable-security-scan.yml` | `bf041d7e251023502d143a5af3b19bdf449ac65c` | `# v1.22.4` |
 | `dependabot-auto-merge.yml` | `auto-merge` | `reusable-dependabot-auto-merge.yml` | `fee7c33b6f3f1d4cb522d9a1241862da643d3874` | `# v1.23.0` |
 
-So five `uses:` references point to `v1.22.4` (the claude-review shim is one of the five, across four caller files). The Dependabot auto-merge caller is the only reference on `v1.23.0`. The two releases are therefore different in this repository, and a change to one does not change the other.
+Five `uses:` references point to `v1.22.4`: two in `claude-review.yml` (the main job and the Dependabot shim job) and one each in `openwiki-update.yml`, `psd-ci.yml`, and `security-scan.yml`. The Dependabot auto-merge caller is the only reference on `v1.23.0`. The two releases are therefore different in this repository, and a change to one does not change the other.
 
 These values are a snapshot of the current files. They are not a guarantee of what the reusable workflows do. Whenever a pin is changed, the new release must be checked as described in [Changing a pin](#changing-a-pin).
 
@@ -67,7 +67,8 @@ Dependabot is the path that moves pins forward. `.github/dependabot.yml` declare
 
 The `github-actions` ecosystem reads the `uses:` lines under `.github/workflows/` and can propose a newer version of a pinned reference as a pull request. Those pull requests run the same caller workflows as any other pull request, so the pinned release is exercised by the checks that the caller runs.
 
-Dependabot-authored pull requests are routed as follows:
+<!-- openwiki: broken internal link [../workflows/dependabot-pull-request-lifecycle.md] file "../workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+Dependabot-authored pull requests are routed as follows (the full path from an update to a merge is in [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md)):
 
 ```mermaid
 flowchart TD
@@ -125,6 +126,8 @@ Changes to the surrounding caller content have their own constraints. For exampl
 
 ## Related
 
-- [CI workflows](../delivery/ci-workflows.md): the six caller workflows, their triggers, permissions, and secrets.
+- [CI workflows](../delivery/ci-workflows.md): the caller workflows, their triggers, permissions, and secrets.
+<!-- openwiki: broken internal link [../workflows/dependabot-pull-request-lifecycle.md] file "../workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+- [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md): the end-to-end path from a Dependabot pin bump to a merge.
 - [Dependency updates](../operations/dependency-updates.md): the Dependabot configuration and why the `bun` ecosystem is absent.
 - [Quickstart](../quickstart.md): where the repository's wiki and checks fit in the overall repository.

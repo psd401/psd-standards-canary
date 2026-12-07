@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c64d9e2f2f5d8f1df41518135ef55b5d277fec84b7fdbb0854b73558220bf0b0",
+  "claims": [
+    {
+      "id": "claim_45f813fdc6364423bca06cfdda0f0001",
+      "statement": "The Dependabot configuration contains exactly one update entry: package-ecosystem github-actions, directory /, weekly schedule. No bun or npm entry is present in the file; the bun decision exists only in its comment block.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L15",
+          "version": "repo-lines-v1:sha256:af2622a996f9d221c0e23d5226280751acece59954992d1ef4dd266652b2c15c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNDlhNTdjODIzZjlmZGNhYmE4MWQ5YjMyMzFjMzFmMmMyOWIwN2Q0YmQ5NzZkMWM3ZDlhZmQwNDdhODg5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzZkMzIzZDMzZDU4NzY5NDgyNTgwMDhmOTY2ODMxNDdlZWUxZjcxMTg5OWEzZjZlYTZiYTE3OTNlNjk0MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad7555679f7941b0b05b4966f4708af4",
+      "statement": "The dependabot.yml comment says bun repositories should use the bun ecosystem, that an npm entry would edit package.json without bun.lock and make psd-ci's frozen-lockfile install refuse, and that the standard bun entry (from template-nextjs-app) must be added together with the first real dependency.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:c348319e38ca8f260906d740fb9cf597ef83e9a52ec0c645d220ef6c051b01ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNDlhNTdjODIzZjlmZGNhYmE4MWQ5YjMyMzFjMzFmMmMyOWIwN2Q0YmQ5NzZkMWM3ZDlhZmQwNDdhODg5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGFiOWJjYjk4YjU2ZTIwYjRiN2RhN2Y1N2U1NzUzMzYzNTk0NTgzZWUzZGU2ZDNiNWJkYTAyNGY3MmNiZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNTI4NDdlNTI2NjA3ZGYwMTI1ZTYwY2RlMzRiYjM1OWM1NmE2OGNiMWM5NDkzODhmYzNkMzU3ZWY0M2Q4MGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11c45903791b4625ab4d15075e22ab05",
+      "statement": "package.json declares no dependencies and the repository commits no bun.lock or other lockfile, so a bun ecosystem entry would make Dependabot report missing-lockfile failures weekly without producing updates.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L6-L11",
+          "version": "repo-lines-v1:sha256:06bd6112beceb34439517188a86d914bc19c411c314ea93b714ce00b67eae22d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUwYzg1ZGYwYTMzYThhNTk5MDViZDRhZDE3ZTE0NTI0ZDY5MjRmY2U5ZmJjZDcwNGQ5MzA3NmZkZGU4YjRiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY0YWI5YmNiOThiNTZlMjBiNGI3ZGE3ZjU3ZTU3NTMzNjM1OTQ1ODNlZTNkZTZkM2I1YmRhMDI0ZjcyY2JkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDJmNmY0N2M1YTE1OTg0NTdlYWMzNGYyMTlkYzI1NDZlYTVkYjVlODljY2QyZjc3N2MyMWE5MmZkODI5MDNmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI1Mjg0N2U1MjY2MDdkZjAxMjVlNjBjZGUzNGJiMzU5YzU2YTY4Y2IxYzk0OTM4OGZjM2QzNTdlZjQzZDgwZiJ9"
+        },
+        {
+          "resource": "repo://package.json#L1-L10",
+          "version": "repo-lines-v1:sha256:b55436d30c02813d10ee8a6f660702b9cb85df8f5be2e6712a4bc1bbe16a5374:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa356317ecda42c5bf4fac14c7e58608",
+      "statement": "Five uses: references pin PSD401/.github reusable workflows to commit bf041d7e251023502d143a5af3b19bdf449ac65c with a same-line '# v1.22.4' comment: psd-ci, openwiki-update, security-scan, and both jobs of claude-review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:840399d27c873aef71d31f2291f965fb2b70deb797446b99a1da81d2d4e44bb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQwMzk5ZDI3Yzg3M2FlZjcxZDMxZjIyOTFmOTY1ZmIyYjcwZGViNzk3NDQ2Yjk5YTFkYTgxZDJkNGU0NGJiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQwMzk5ZDI3Yzg3M2FlZjcxZDMxZjIyOTFmOTY1ZmIyYjcwZGViNzk3NDQ2Yjk5YTFkYTgxZDJkNGU0NGJiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JhNzViZGQyZDY0NzNjNDg4YTkyYzhhMWU1M2JmMTA3MjcxOGY0YTk4NTZmYzdjMzE3N2NhMjVlYzk4NzBjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY0OTRiZTFlYjQ1ZTc5MjUxNmJlMTZlM2ZiYTg5OTc1ODk0YjJmNjNkNTYyNjY4MjljMDQ4ZWUyYjdhYTkxNyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L26-L26",
+          "version": "repo-lines-v1:sha256:8b50994917f0123798118a1ae9330ab00adfec57b91e7d4b92db82a4352bc070:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI1MDk5NDkxN2YwMTIzNzk4MTE4YTFhZTkzMzBhYjAwYWRmZWM1N2I5MWU3ZDRiOTJkYjgyYTQzNTJiYzA3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI1MDk5NDkxN2YwMTIzNzk4MTE4YTFhZTkzMzBhYjAwYWRmZWM1N2I5MWU3ZDRiOTJkYjgyYTQzNTJiYzA3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIzOTBhNWZhYmRmNTFmY2RiYmRjNGZmNDcyMTNjNDEwODhjMzY1MTcyMWMxMWNhZmMwYWIxMWU0OTY5ZjZlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L20-L20",
+          "version": "repo-lines-v1:sha256:9dc82097b0856b977229b7d634aec84070c66410fe5248da39e96e7b58461bba:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjODIwOTdiMDg1NmI5NzcyMjliN2Q2MzRhZWM4NDA3MGM2NjQxMGZlNTI0OGRhMzllOTZlN2I1ODQ2MWJiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjODIwOTdiMDg1NmI5NzcyMjliN2Q2MzRhZWM4NDA3MGM2NjQxMGZlNTI0OGRhMzllOTZlN2I1ODQ2MWJiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L10-L10",
+          "version": "repo-lines-v1:sha256:063c05461fd1c5324b2f7907c4ea994d580b9db29d7217c82304b5fa8e86bf32:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYzYzA1NDYxZmQxYzUzMjRiMmY3OTA3YzRlYTk5NGQ1ODBiOWRiMjlkNzIxN2M4MjMwNGI1ZmE4ZTg2YmYzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYzYzA1NDYxZmQxYzUzMjRiMmY3OTA3YzRlYTk5NGQ1ODBiOWRiMjlkNzIxN2M4MjMwNGI1ZmE4ZTg2YmYzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmJiNWZmNDg2NDMwMTY0ZjFjNzBhNTE4NWFhOWI1MTIxZjcxODExODE2ZDE4NmJiMjU2OWY1MWNhMDJiZjYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L17-L17",
+          "version": "repo-lines-v1:sha256:fed7fa2e360acce0b9a6a870a58216300ca300d7455138a43352421106934642:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzZjE1ZjBhNDQ2NzA5ZTY0NjFjZmIxMjBmYjJlYjBiYjg3MGNlMThiNDY5MGFkMGQ3NDU0ZWE4ZGVlMjg3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fca262fd287480896ef48b977f25d82",
+      "statement": "The dependabot-auto-merge caller pins PSD401/.github reusable-dependabot-auto-merge.yml to commit fee7c33b6f3f1d4cb522d9a1241862da643d3874 with a '# v1.23.0' comment, a release separate from the v1.22.4 pins used by the other callers.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:74413bec48c9cbd449211facbf7b340fd64f50dc331c49f92f2786bcb07d8fc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM1MTBkY2I5ZWJjMjNiZWUwZjZhNTNiYmY1ZDdkZGY4MTc4MWMyMGRjN2RhZjAwMDUwYmI1ZTk0N2Q5OWZjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYxODVlZjQ0NmI0MzdhNjkyYzA3ZmU2ZDNmOTkxOGJiNjZkZjMwZjM0ZmVlMDc4Mjg5ZTcyYTE0MDMwYTYwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7625d629822945908b7d6918e9c96b6f",
+      "statement": "The dependabot-auto-merge caller runs on every pull_request event but its job-level condition restricts it to pull requests whose author login is dependabot[bot]; the job grants contents write and pull-requests write, uses squash merge, and passes psd_reusable_pins true.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2218e7bfd0d14363bafcb8e7510659f7",
+      "statement": "The dependabot-auto-merge header states the intended eligibility scope: auto-merge only for Dependabot pull requests whose updates are patch bumps to development dependencies or patch/minor bumps of shared PSD401/.github workflows; all other Dependabot pull requests wait for a person. The eligibility decision is made in the reusable workflow, which is not in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L4",
+          "version": "repo-lines-v1:sha256:3768ce8f09cc83eeb39c2c25480e637707e3ae7433907f7bfec2dd40a4ba2ae4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyMzRhMjBmNDdiODY2YTVmZjUyM2E5NDU2ZDFiYTdkOWMyZDM3ZDk4YjQwNmNkZTI2MDU5MjMzZjkwYTQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU2ZDc0ZjZjN2VjNWMwNjAxNGFjOGFjNWUyNmEwNWRiYmQwNzFlNjMyNDEzZmUwYTUyNjFmMzc2ZGMwOGE2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBjMzNhYzJkZmI2ZmFiNmUzOTNlYjQwZjg3MzI5ZDBjNGU1MTY1YTI2NDEzOTlmZmVlZWVjNmUzNjk2NTQxOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_42988e6e24cf47f4b3da3ab9e531e6f2",
+      "statement": "Because the repository has no npm dependencies and Dependabot watches only github-actions, the development-dependency branch of the auto-merge rule cannot be exercised in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L12-L15",
+          "version": "repo-lines-v1:sha256:4de04153406359419dc49c3608ecc9d8da8ec79fd4a99829db06c6549a1b0a73:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmMTI4OTA1MDI2ZGU3MDIwNjdkOGNmY2IyMjQ1MDhlNDk1OWM5N2E4ODJmYWVkODFlMzM2Y2RlYzEyNDFhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzNmQzMjNkMzNkNTg3Njk0ODI1ODAwOGY5NjY4MzE0N2VlZTFmNzExODk5YTNmNmVhNmJhMTc5M2U2OTQyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI4NmQ2OTQ5YTQ1Y2Y2NzQ4MGRkNDk2MzFlMzJmYmRjMTY5OWE5YWQ1MzY2YjQzZTZjOGZmMTM2ZGIyYjhmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://package.json#L1-L10",
+          "version": "repo-lines-v1:sha256:b55436d30c02813d10ee8a6f660702b9cb85df8f5be2e6712a4bc1bbe16a5374:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc7f6eb596804a5386abe71bd5853e1f",
+      "statement": "For Dependabot-authored pull requests, the main claude-review job is skipped and a companion job named claude-review with empty permissions calls the no-op reusable-claude-review-skip.yml so the required claude-review check still reports.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L17-L26",
+          "version": "repo-lines-v1:sha256:6d9661192d9a9ed43160be11b69650ae75c472424a091fc476d4c79e1aaa298d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWI5NzZjZWI0ZDNmMTQwYmU5MTYyNTFjOTllNzIxMGJiOTc1ZjJmYTE5YWE4M2FjNDNlYzIxNGQxMjMxYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTA5OTQ5MTdmMDEyMzc5ODExOGExYWU5MzMwYWIwMGFkZmVjNTdiOTFlN2Q0YjkyZGI4MmE0MzUyYmMwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2Yjk5NzI2ZjMwOGJmMDExMTQ4MmJhOWExMjI1YTgzMWRiYjc1ODIzZDNmZGQyOTRjMzQ4ODQyMmNlOWM0YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:13:42.307Z"
+  }
+}

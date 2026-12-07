@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0f74d90c7c3f1bb0d0cee9e6eb912450117415d0144a2d0971092bf592d5ec1c",
+  "pageVersion": "sha256:8e1d16aa9540152a3e904cf07b955668ff2393307dc360e32bc1a6026a09c095",
   "claims": [
     {
       "id": "claim_39d3b8ec0d2c4c36a572bb5d8fa379cf",
@@ -179,10 +179,20 @@
           "version": "repo-lines-v1:sha256:41408d9ba58347a8611e834f45ab6e47452c3ddb846d0df4b0051f261338b5de:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZmZTI2NDE3YzhmN2NiMjU5MGUxODZiOWU4NjUwZmY3Y2JmZjRlY2QwNGQyMmI2ZWE0MDEyYjVkNDZhOWVlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZjOWJmZDhmMWY3MmQ4ZjU2ZGJjMDI4M2IxYzNmOTliMTM2OWYzYzkzYjhjZjYzNzRjYzdiOWM4OGMwMjY2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_361d3abd9b2649a9b869bb0a66fa36e5",
+      "statement": "The repository root contains AGENTS.md, whose OpenWiki section defines the generated openwiki/ evidence index as optional, just-in-time context rather than required startup reading; it is agent guidance, not a runtime component of the canary.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L16",
+          "version": "repo-lines-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:14:49.957Z"
+    "at": "2026-12-07T08:13:42.307Z"
   }
 }
