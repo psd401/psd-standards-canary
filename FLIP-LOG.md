@@ -1,0 +1,1 @@
+- 2026-12-08: rulesets psd-standard and psd-production turned active; this PR is the flip-day canary.
