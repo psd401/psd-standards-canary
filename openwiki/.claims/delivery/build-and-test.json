@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:046eea1e20d6d10746e03d89ac9e7a296b374028ba45708266fdb4babe83ba23",
+  "pageVersion": "sha256:a795b0cce1dfa07123143e158b95127a97bedd005f18aad12e28a15ea952c716",
   "claims": [
     {
       "id": "claim_9f235b048e22439787207cb9a5a20532",
@@ -72,17 +72,17 @@
     },
     {
       "id": "claim_22a30a36011a49069e2cdfe7239da2ab",
-      "statement": "The CI caller workflow psd-ci.yml triggers only on pull_request and delegates to a reusable workflow pinned at an external repository; the job internals are not defined in this repository.",
+      "statement": "The CI caller workflow psd-ci.yml triggers only on pull_request and delegates its single psd-ci job to PSD401/.github reusable-psd-ci.yml pinned to commit 35a8234be2dc3e8908785380f1d0ddd45b9f848d (v1.24.0); that reusable workflow lives in another repository and its job internals are not defined in this repository.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml#L1-L10",
-          "version": "repo-lines-v1:sha256:6f3c5a225f07d2756ae3fb436e9a397406aa6e3431bd097153e47f093193e4f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2M2MwNTQ2MWZkMWM1MzI0YjJmNzkwN2M0ZWE5OTRkNTgwYjlkYjI5ZDcyMTdjODIzMDRiNWZhOGU4NmJmMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:32d2d0a142724be5c62aea257b4357b6358d270d6d8269e5425a0beb951c430a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZTQ5NWViMGNhZDAxYTQ3ZTExMzQxYjVhNWNjNGU3YTExYjA5NjRhOTRmOTQ1ZDNkMWRkNzY5MmQ2YTFjZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:14:49.957Z"
+    "at": "2026-12-14T08:14:57.969Z"
   }
 }

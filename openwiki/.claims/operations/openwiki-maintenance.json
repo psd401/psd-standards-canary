@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fe027ea8c6feee14161b748d7c382ae7ac88e2030fae3e01cd540ed319485cb6",
+  "claims": [
+    {
+      "id": "claim_31d17de3625a467e8602a029813425b0",
+      "statement": "The OpenWiki Update workflow runs only on manual dispatch (workflow_dispatch) and a weekly cron at 0 8 * * 1 (Monday 08:00 UTC); it declares no push trigger.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L2-L7",
+          "version": "repo-lines-v1:sha256:c998c9a686780cc441a04af4afa5ffa2cbe38fd2936620307b3230dfaef33801:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFjYzc5ZDA1NjkxNDFiMjQ3M2ExNjU0ZWUxMjQxN2M3NjJjOGU1YjU0MzZhODlkNjkyYzA1MGM5YzdhZWFhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2IzZWJhNmZlNDhmNTU2M2IyMWE3YmE5NTViZmI0MzQwNjk5ZDg4NzhiNGFiZTk4NmJkOTI3NzAzYWQyNjIzNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ca69ad0686a48ec9563e27c3aeb0d0d",
+      "statement": "The caller's comment states that the reusable workflow skips push runs unless run_on_push: true is passed, and the caller does not pass that input, so the Monday cron is the only automatic regeneration and a merge to main does not start one by itself.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L4-L5",
+          "version": "repo-lines-v1:sha256:3102c7a08621a2565fb6f74aec59648ea2be7ace33868597dffa66ff2291314a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDgyZTY4ZjczMTZlM2RkMGNmZjFiM2UxNmY2ZGMzNDhmZDZlNWQwOGQyYmUwMzFiNzY0Njc4OGM2OWMzYzliMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFkNTA1MjhmZmYyMDM5NWYyZWVjNGMyYzVlYTg3ODVmNzQ1Y2Q3YjA4OGE3YzBjZWQzZjNiZDk2NWMwYWU1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc2ZGIwNGI2YjZkMTMzNGU4ZGQ0NzBlNzBjMWUwMTVlZWQyNzk3NTRmNDY0MzRmMjIxNGQwYTg1OGUxNmY1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg2NzgyMmY2NDRlYWRjZGJlZWI1YzczZGQzNWE5ODE5MDU2Y2MyMzJjOTMzOTlmMDBhZTRhYTBjYzVhYmNiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b92eb2d6b034ef7a9da8f6914ee29f0",
+      "statement": "The openwiki job runs in concurrency group openwiki with cancel-in-progress set to true, so a newer run cancels an older run still in progress and only the latest regeneration completes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L9-L13",
+          "version": "repo-lines-v1:sha256:4b51355df85e4b76a7af926d311a0e05b08cdbeef05e305d8cf576d5038f80cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI1NzFkZjk1MDI5YjU1YjcxOWQ4MDViZmEzN2ZhNTdmZDFiMTAzZWE2Y2FjODZkNTY1YmNmMThiYzliNGY4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg2NzgyMmY2NDRlYWRjZGJlZWI1YzczZGQzNWE5ODE5MDU2Y2MyMzJjOTMzOTlmMDBhZTRhYTBjYzVhYmNiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE4ZTE1NGU0YWJlNzE5ZDFkMWYyMDY5NzEyODlhNTllOWY4OWFmZWQ3M2JkNzIwNWUwMDE1MTVlMjJhMzVmYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f715e2e1a8be4816865803633eb7aca5",
+      "statement": "The caller job grants contents: write and pull-requests: write itself because the org default token is read-only and a reusable workflow cannot elevate the caller's permissions.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L17-L19",
+          "version": "repo-lines-v1:sha256:54923860a25414b7d8e3e76ad0ffd06e14fda3b31c03656d2fe503fd7391da3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU3MDc5ZWRhMmRjNzI5MDk2MWZkNzI4ODQyYmJjM2MzZDBiMjEyNTUzMjQ1MTI3OGQxYWE3NTU3MzdkZGIzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE4ZTE1NGU0YWJlNzE5ZDFkMWYyMDY5NzEyODlhNTllOWY4OWFmZWQ3M2JkNzIwNWUwMDE1MTVlMjJhMzVmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIwMzU3ODJkODYwYTg5ZTQyMDQyY2JlYjY3YTE1MWNmMzkxNWNhMGRmZDQ3NTliZGQyY2NlY2EwMWNkZGMxNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae57f51cc8e440dab67c4f481b0def14",
+      "statement": "The openwiki job calls PSD401/.github reusable-openwiki.yml pinned to commit 35a8234be2dc3e8908785380f1d0ddd45b9f848d (annotated v1.24.0) and passes base_branch: main as its only input.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L20-L22",
+          "version": "repo-lines-v1:sha256:e2035782d860a89e42042cbeb67a151cf3915ca0dfd4759bdd2cceca01cddc17:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjZGRlNDE1OGUyN2IzNTIyMzE1MzdjOTE2OTcyZDI4ZjU2NTFkMjZkYTRiZWNkMzYzZjQ4MDU1ZDZhMGJiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNjZTM4N2RiOTExNjM2YjU1NGYyNzhkZTAxM2NkYjBjZjc1N2ExZWViYTk2ZjVkYzZjYWU2Yjc0NmM1YWEwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_836d9875f9af42e6a13681981706105b",
+      "statement": "The caller forwards exactly two named secrets, BEDROCK_API_KEY and PSD_AUTOMATION_APP_PRIVATE_KEY, and does not use secrets: inherit; what each secret is used for is defined only by the reusable workflow, which is not in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L23-L25",
+          "version": "repo-lines-v1:sha256:8cce387db911636b554f278de013cdb0cf757a1eeba96f5dc6cae6b746c5aa02:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzZDRiNjU3NWUwMTgwMGY4MDJhZmJmMDA1YTRkNDE1N2Q0OTU0NTZiNWI1ZmFkNTAzM2JiODBiZDFkOGM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YzYTFhYzczYzU3ZGJiYzkzMDJkYzI5NDE5ZDkwZGZkZDI1ZGJjNWJhZjc1NDk0ZTNmYjQ2NjE0ZWZkOWY3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIwMzU3ODJkODYwYTg5ZTQyMDQyY2JlYjY3YTE1MWNmMzkxNWNhMGRmZDQ3NTliZGQyY2NlY2EwMWNkZGMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_412b8977809e49dc97cdcd0561caf365",
+      "statement": "Generation, the pull request carrying regenerated pages, and any auto-merge behavior are performed inside the reusable workflow, whose steps are not in this repository; an auto-merge default for generated docs pull requests is unverified and is not stated as fact.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L20-L20",
+          "version": "repo-lines-v1:sha256:8030f3fb8b0965b9bead4d87b267881e5c34d04c7fddd150760f7dcfa5217fc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c423f5cf5bea45edb0d3aa7e1758ef38",
+      "statement": "A change to the SHA in the caller's uses: line is the only way an upstream change in PSD401/.github reaches this repository's OpenWiki runs; merges or releases upstream do not alter runs until the pin is edited.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L20-L20",
+          "version": "repo-lines-v1:sha256:8030f3fb8b0965b9bead4d87b267881e5c34d04c7fddd150760f7dcfa5217fc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa8ad901e13842ce905254ac234d4e5c",
+      "statement": "Agents and maintainers are instructed not to hand-edit generated OpenWiki pages unless explicitly asked, and to update source or docs and let OpenWiki regenerate instead.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0579cecfdf54e6bb11e4e84ac125257",
+      "statement": "The repository's package scripts are only build and test; the build script only prints build ok, so no local command regenerates or validates the wiki, and the wiki is not a build input.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L6-L8",
+          "version": "repo-lines-v1:sha256:5c2ca1c860ac761187a015314817ea25a8a0f0c3857e0591ce366bcb2ab781e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQwNjYyZGJkMTY1MDE5N2QwMzI1YTU2NTU3MjY1NmNhMDg0MTMyMWQ5NWEwY2NjNTBmMzJkNzE4NWU3YWM0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkwZWNjNWE4NTM5ZDk0YzkxZjI3MTQzYmU5MTM0Nzk5Njk3YWMxOTBiMDg0ODBjZDY2ZmI1NzdlMDUzY2QxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY3MzlhMDZjMWNiYjEyNDRlMzM2M2QzOGJjZjlmYTUwY2U4NGZlZDM5OWMyMTkzYTNjN2YwOGQ1OTkxOGIyYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:14:57.969Z"
+  }
+}

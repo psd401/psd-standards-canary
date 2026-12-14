@@ -5,7 +5,7 @@ description: Reference for the five GitHub Actions caller workflows in psd-stand
 tags: [ci, github-actions, reusable-workflows, triggers, permissions, secrets, concurrency, required-checks, claude-review, dependabot, auto-merge]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:14:49.957Z
+    at: 2026-12-14T08:14:57.969Z
 sources:
   - id: openwiki-source-a2f4abc06f837a45024baadd
     resource: repo://.github/workflows/claude-review.yml
@@ -17,7 +17,7 @@ sources:
     resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-2ec11422580d5c42b11b6396
     resource: repo://.github/workflows/security-scan.yml
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:14:49.957Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:14:57.969Z" }
 ---
 
 # CI and automation workflows
@@ -58,8 +58,8 @@ Caption: triggers for each caller workflow and the external reusable workflow ea
 
 Every reusable reference in the five callers points to `PSD401/.github` and is pinned as follows:
 
-- `psd-ci`, `openwiki-update`, `security-scan`, `claude-review` (both jobs) pin `bf041d7e251023502d143a5af3b19bdf449ac65c` with the comment `# v1.22.4`.
-- `dependabot-auto-merge` pins `fee7c33b6f3f1d4cb522d9a1241862da643d3874` with the comment `# v1.23.0`, a separate release line.
+- `psd-ci`, `openwiki-update`, `security-scan`, the main `claude-review` job, and `dependabot-auto-merge` pin `35a8234be2dc3e8908785380f1d0ddd45b9f848d` with the comment `# v1.24.0`.
+- The Dependabot-only shim job `claude-review-dependabot` is the exception: it pins `bf041d7e251023502d143a5af3b19bdf449ac65c` with the comment `# v1.22.4`, so the no-op shim runs on an older release line than the rest of the callers.
 
 The pinning policy and its rationale are described in [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md); this page does not repeat it.
 
@@ -75,7 +75,7 @@ The pinning policy and its rationale are described in [SHA-pinned reusable workf
 ## Permissions and secret forwarding
 
 - **Default token scope.** The org default token is read-only, and a reusable workflow cannot elevate its caller's permissions. Callers that need writes or `id-token` must declare them. The OpenWiki and Claude review callers do so with inline comments saying exactly that.
-- **`openwiki-update`** grants `contents: write` and `pull-requests: write`. It forwards exactly two named secrets, `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`, and does not use `secrets: inherit`. The caller's own comments do not describe what either key is used for. The commit that narrowed the list, `27c4745`, says the reusable reads only these two; that statement is a commit-message claim, not verified code.
+- **`openwiki-update`** grants `contents: write` and `pull-requests: write`. It forwards exactly two named secrets, `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`, and does not use `secrets: inherit`. The caller's own comments do not describe what either key is used for, and the reusable that reads them is not in this repository.
 - **`claude-review`** (the main job) grants `id-token: write` for the Bedrock-backed review and forwards only `BEDROCK_API_KEY`. The file comment says the Dependabot guard is needed because a Dependabot-triggered caller cannot grant `id-token: write` to the reusable, which fails at startup; the reusable also self-guards according to that comment.
 - **`security-scan`** runs with `contents: read` at both levels and declares no `secrets`, so no organization secrets are forwarded. Whether the scan needs any is not visible here.
 - **`dependabot-auto-merge`** sets `permissions: {}` at the top level, grants `contents: write` and `pull-requests: write` only on the job, and declares no secrets. Whether those job-level writes succeed for Dependabot-triggered runs depends on the token GitHub grants to those runs; that behavior is not in this repository.
@@ -91,8 +91,7 @@ Changing the main job's `name` or the shim's `name` breaks that mapping. Branch 
 
 The `dependabot-auto-merge.yml` header describes the intended scope: the reusable enables auto-merge for Dependabot pull requests whose every update is a patch to a development dependency, or a patch or minor bump of the shared workflows in `PSD401/.github`, citing `standards/04-security.md` rule 4. GitHub then merges once required checks pass, and other pull requests wait for a person. That standards document is not in this repository, and the reusable that enforces the rule is not inspectable here. The repository declares no npm dependencies, so whether any Dependabot pull request in this checkout matches the rule is not visible. The caller passes `merge_method: squash` and `psd_reusable_pins: true`; the meaning of `psd_reusable_pins` is defined only by the reusable workflow, which is not in this repository.
 
-<!-- openwiki: broken internal link [../workflows/dependabot-pull-request-lifecycle.md] file "../workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-The end-to-end path from a Dependabot update to a merge is covered in [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md) and [Dependency updates](../operations/dependency-updates.md).
+The end-to-end path from a Dependabot update to a merge is described in the Dependabot pull request lifecycle page, which is not present in this wiki yet; see [Dependency updates](../operations/dependency-updates.md) for the update process.
 
 ## Boundaries and gaps
 
@@ -103,7 +102,7 @@ The end-to-end path from a Dependabot update to a merge is covered in [Dependabo
 ## Change guidance
 
 - **Triggers and permissions.** Edit only the caller file. Keep job names stable where branch protection or required checks refer to them, and verify with a pull request run, since there is no local runner.
-- **Reusable pins.** Keep each full SHA and its same-line `# vX.Y.Z` comment together. The six `v1.22.4` refs should stay on one commit, and the Dependabot auto-merge caller is pinned separately on `v1.23.0`. Moving a pin changes which reusable behavior runs, so confirm with the `PSD401/.github` owners rather than changing a single repository in isolation. Do not reintroduce a branch ref such as `@main`.
+- **Reusable pins.** Keep each full SHA and its same-line `# vX.Y.Z` comment together. The five callers and the main `claude-review` job should stay on `35a8234b` (`v1.24.0`), while the Dependabot-only shim stays on `bf041d7e` (`v1.22.4`) unless its release line is deliberately moved. Moving a pin changes which reusable behavior runs, so confirm with the `PSD401/.github` owners rather than changing a single repository in isolation. Do not reintroduce a branch ref such as `@main`.
 - **OpenWiki secrets.** Keep the explicit two-name list. Widening to `secrets: inherit` exposes every organization and repository secret to the documentation job.
 - **Dependabot auto-merge.** Keep the `dependabot[bot]` guard on the job, since it is the only check that limits merges to Dependabot pull requests. Keep `permissions: {}` at the top level together with the job-level write grants. Adding `secrets` or widening either permission changes what an automatic merge can touch.
 - **Claude review.** Keep the Dependabot `if` guard on the main job, and keep the shim job named `claude-review`. Keep the explicit `BEDROCK_API_KEY` pass-through. Removing the `synchronize` type changes how often the check runs.
@@ -114,6 +113,4 @@ The end-to-end path from a Dependabot update to a merge is covered in [Dependabo
 - [Architecture overview](../architecture/overview.md) for how these callers fit the enforcement-testing purpose of the repository.
 - [OpenWiki maintenance](../operations/openwiki-maintenance.md) for what the OpenWiki job does after it starts.
 - [Dependency updates](../operations/dependency-updates.md) for how Dependabot keeps the `uses:` references current.
-<!-- openwiki: broken internal link [../workflows/dependabot-pull-request-lifecycle.md] file "../workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md) for the end-to-end Dependabot path.
 - [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md) for the pinning policy.
