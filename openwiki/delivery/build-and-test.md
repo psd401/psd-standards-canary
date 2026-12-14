@@ -1,6 +1,6 @@
 ---
 type: Delivery Reference
-title: Build and test scripts
+title: Build and test
 description: The two npm scripts (build and test) in psd-standards-canary, the single node:test unit test, why the test script must pass a quoted glob to node --test rather than a directory, and the narrow commands to validate changes.
 tags: [build, test, node-test, npm-scripts, ci]
 openwiki:
@@ -13,7 +13,7 @@ openwiki:
   validation_commands: ["node --test test/canary.test.js", "node --test \"test/**/*.test.js\"", "node -e \"console.log('build ok')\""]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:14:49.957Z
+    at: 2026-12-14T08:14:57.969Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -23,12 +23,12 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-eaf7e320f072b6a34ace8604
     resource: repo://test/canary.test.js
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:14:49.957Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:14:57.969Z" }
 ---
 
-# Build and test scripts
+# Build and test
 
-The repository has no compiled output and no runtime code. Its delivery surface is two scripts in `package.json` and one unit test. They are the only checks this repository defines locally. The CI caller in `.github/workflows/psd-ci.yml` runs on `pull_request` only and delegates to a reusable workflow whose job internals live outside this repository, so this page does not describe what that reusable job runs beyond the caller. For how CI invokes the repository, see [CI workflows](ci-workflows.md).
+The repository has no compiled output and no runtime code. Its delivery surface is two scripts in `package.json` and one unit test. They are the only checks this repository defines locally. The CI caller in `.github/workflows/psd-ci.yml` triggers only on `pull_request` and delegates its single `psd-ci` job to `PSD401/.github/.github/workflows/reusable-psd-ci.yml`, pinned to commit `35a8234be2dc3e8908785380f1d0ddd45b9f848d` (tagged `v1.24.0`). That reusable workflow lives in another repository, and its internal commands are not defined here, so this page does not describe what the reusable job runs beyond the caller. For how CI invokes the repository, see [CI workflows](ci-workflows.md).
 
 ## Scripts
 
@@ -56,7 +56,7 @@ If `npm` is unavailable in the environment, run the underlying commands above di
 
 ## Scope boundaries
 
-- No install step is needed because `package.json` declares no dependencies. Do not add a lockfile or dependency casually. The Dependabot configuration currently covers only the `github-actions` ecosystem; a commented-out `bun` entry in `.github/dependabot.yml` is meant to be added together with the first real JavaScript dependency. See [Dependency updates](../operations/dependency-updates.md).
+- No install step is needed because `package.json` declares no dependencies. Do not add a lockfile or dependency casually. The Dependabot configuration currently covers only the `github-actions` ecosystem; comments in `.github/dependabot.yml` say a `bun` entry should be added together with the first real JavaScript dependency. See [Dependency updates](../operations/dependency-updates.md).
 
 ## Related
 
