@@ -23,4 +23,4 @@ jobs:
     name: claude-review
     permissions: {}
     if: github.actor == 'dependabot[bot]'
-    uses: PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@498efc8d277028669f871439e34e0a1998e8e61c # v1.25.0
+    uses: PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@c911a6a7e23f5a9fa4673576f164b7b6f2149ffd # v1.27.0
