@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ffe28b8824e9999d67ea88a9e876ee5dbc36af5f322c1330b82f553ade4e8032",
+  "pageVersion": "sha256:d9201a6990bf708e8e4ebc72df4030ad844c911a06ab3c7ec2dd2ff83a0be296",
   "claims": [
     {
       "id": "claim_e4a30bb9197245e0904fabd930c8ffbe",
@@ -38,49 +38,49 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/claude-review.yml",
-          "version": "repo-file-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb"
+          "version": "repo-file-v1:sha256:c4f7a511555eecb2f90e5b19e6bd549d29e7972eabc1f9f432046e27684a5c8e"
         },
         {
           "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
-          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+          "version": "repo-file-v1:sha256:8281f8d4b6952d12ba2211398ab04740c3a488afd94b4cf63784442802d37875"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:a30b8efb8813e9629247b466ad284a275aa2fe77e888cd9a73cf09ab2d284cf6"
+          "version": "repo-file-v1:sha256:da8a3c36335e757063f338cc251b260e43c58aee50d85b034285e8b06326783b"
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:6f3c5a225f07d2756ae3fb436e9a397406aa6e3431bd097153e47f093193e4f2"
+          "version": "repo-file-v1:sha256:27212d9ca2d44a29feb8ad06b6d342a39c3d88865a651766f62cdb44e6d8cfea"
         },
         {
           "resource": "repo://.github/workflows/security-scan.yml",
-          "version": "repo-file-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be"
+          "version": "repo-file-v1:sha256:9b894d728178787c6481bb75a4cab356e9e94c657a9ae2ff2e79934dc94bc44b"
         }
       ]
     },
     {
       "id": "claim_9c6e5de49700485c9c7d6c51c1ebb5ab",
-      "statement": "Five caller uses references (psd-ci, both claude-review jobs, openwiki-update, security-scan) pin PSD401/.github reusable workflows to commit bf041d7e251023502d143a5af3b19bdf449ac65c with a same-line # v1.22.4 comment, while dependabot-auto-merge pins fee7c33b6f3f1d4cb522d9a1241862da643d3874 with # v1.23.0.",
+      "statement": "Five caller uses references pin PSD401/.github reusable workflows to commit c911a6a7e23f5a9fa4673576f164b7b6f2149ffd with a same-line # v1.27.0 comment: psd-ci, openwiki-update, security-scan, dependabot-auto-merge, and the claude-review-dependabot skip shim.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/claude-review.yml",
-          "version": "repo-file-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb"
+          "version": "repo-file-v1:sha256:c4f7a511555eecb2f90e5b19e6bd549d29e7972eabc1f9f432046e27684a5c8e"
         },
         {
           "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
-          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+          "version": "repo-file-v1:sha256:8281f8d4b6952d12ba2211398ab04740c3a488afd94b4cf63784442802d37875"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:a30b8efb8813e9629247b466ad284a275aa2fe77e888cd9a73cf09ab2d284cf6"
+          "version": "repo-file-v1:sha256:da8a3c36335e757063f338cc251b260e43c58aee50d85b034285e8b06326783b"
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:6f3c5a225f07d2756ae3fb436e9a397406aa6e3431bd097153e47f093193e4f2"
+          "version": "repo-file-v1:sha256:27212d9ca2d44a29feb8ad06b6d342a39c3d88865a651766f62cdb44e6d8cfea"
         },
         {
           "resource": "repo://.github/workflows/security-scan.yml",
-          "version": "repo-file-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be"
+          "version": "repo-file-v1:sha256:9b894d728178787c6481bb75a4cab356e9e94c657a9ae2ff2e79934dc94bc44b"
         }
       ]
     },
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/claude-review.yml",
-          "version": "repo-file-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb"
+          "version": "repo-file-v1:sha256:c4f7a511555eecb2f90e5b19e6bd549d29e7972eabc1f9f432046e27684a5c8e"
         }
       ]
     },
@@ -100,7 +100,7 @@
       "evidence": [
         {
           "resource": "repo://.github/dependabot.yml",
-          "version": "repo-file-v1:sha256:af2622a996f9d221c0e23d5226280751acece59954992d1ef4dd266652b2c15c"
+          "version": "repo-file-v1:sha256:a3693d8088bcab79a494953f2320a559a2c0010edf7b5f5b530b8ef86c914685"
         },
         {
           "resource": "repo://package.json",
@@ -114,7 +114,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:a30b8efb8813e9629247b466ad284a275aa2fe77e888cd9a73cf09ab2d284cf6"
+          "version": "repo-file-v1:sha256:da8a3c36335e757063f338cc251b260e43c58aee50d85b034285e8b06326783b"
         }
       ]
     },
@@ -127,10 +127,30 @@
           "version": "repo-file-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575"
         }
       ]
+    },
+    {
+      "id": "claim_135211d2c3c748cbba0b7d1809cb7b22",
+      "statement": "The main claude-review job pins PSD401/.github reusable-claude-review.yml to commit 35a8234be2dc3e8908785380f1d0ddd45b9f848d with a same-line # v1.24.0 comment, so it lags the other callers' v1.27.0 pin.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:c4f7a511555eecb2f90e5b19e6bd549d29e7972eabc1f9f432046e27684a5c8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d9b00b6974444569ec3b63498bd1123",
+      "statement": "The Security Scan workflow runs on pull_request, on push to main, on a Monday 09:00 UTC cron (0 9 * * 1), and on manual workflow_dispatch, with top-level contents: read permissions and no secrets: inherit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:9b894d728178787c6481bb75a4cab356e9e94c657a9ae2ff2e79934dc94bc44b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:14:49.957Z"
+    "at": "2026-12-21T08:12:55.313Z"
   }
 }

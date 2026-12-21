@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fe027ea8c6feee14161b748d7c382ae7ac88e2030fae3e01cd540ed319485cb6",
+  "pageVersion": "sha256:b9268cb435de1531e04026bd04fb6b7d85f9f9ee720675dc4a7cf7bebe03245b",
   "claims": [
     {
       "id": "claim_31d17de3625a467e8602a029813425b0",
@@ -44,11 +44,11 @@
     },
     {
       "id": "claim_ae57f51cc8e440dab67c4f481b0def14",
-      "statement": "The openwiki job calls PSD401/.github reusable-openwiki.yml pinned to commit 35a8234be2dc3e8908785380f1d0ddd45b9f848d (annotated v1.24.0) and passes base_branch: main as its only input.",
+      "statement": "The openwiki job calls PSD401/.github reusable-openwiki.yml pinned to commit c911a6a7e23f5a9fa4673576f164b7b6f2149ffd, with an inline # v1.27.0 comment, and passes base_branch: main as its only input.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L20-L22",
-          "version": "repo-lines-v1:sha256:e2035782d860a89e42042cbeb67a151cf3915ca0dfd4759bdd2cceca01cddc17:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjZGRlNDE1OGUyN2IzNTIyMzE1MzdjOTE2OTcyZDI4ZjU2NTFkMjZkYTRiZWNkMzYzZjQ4MDU1ZDZhMGJiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNjZTM4N2RiOTExNjM2YjU1NGYyNzhkZTAxM2NkYjBjZjc1N2ExZWViYTk2ZjVkYzZjYWU2Yjc0NmM1YWEwMiJ9"
+          "version": "repo-lines-v1:sha256:0f5481434a720baf23d77dd76f0526842325b250479c3c2bc49e567242236911:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYTUzZTg1MzJlZTZiZTA2MWUxNDA3M2ZkZjg0Y2VhYzQ3Mzg2Y2Q0MjMyY2FkZDcyNTc1NjRmOTBhNTVhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjZGRlNDE1OGUyN2IzNTIyMzE1MzdjOTE2OTcyZDI4ZjU2NTFkMjZkYTRiZWNkMzYzZjQ4MDU1ZDZhMGJiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNjZTM4N2RiOTExNjM2YjU1NGYyNzhkZTAxM2NkYjBjZjc1N2ExZWViYTk2ZjVkYzZjYWU2Yjc0NmM1YWEwMiJ9"
         }
       ]
     },
@@ -68,7 +68,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L20-L20",
-          "version": "repo-lines-v1:sha256:8030f3fb8b0965b9bead4d87b267881e5c34d04c7fddd150760f7dcfa5217fc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+          "version": "repo-lines-v1:sha256:f61a53e8532ee6be061e14073fdf84ceac47386cd4232cadd7257564f90a55a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYTUzZTg1MzJlZTZiZTA2MWUxNDA3M2ZkZjg0Y2VhYzQ3Mzg2Y2Q0MjMyY2FkZDcyNTc1NjRmOTBhNTVhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYTUzZTg1MzJlZTZiZTA2MWUxNDA3M2ZkZjg0Y2VhYzQ3Mzg2Y2Q0MjMyY2FkZDcyNTc1NjRmOTBhNTVhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L20-L20",
-          "version": "repo-lines-v1:sha256:8030f3fb8b0965b9bead4d87b267881e5c34d04c7fddd150760f7dcfa5217fc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzMGYzZmI4YjA5NjViOWJlYWQ0ZDg3YjI2Nzg4MWU1YzM0ZDA0YzdmZGRkMTUwNzYwZjdkY2ZhNTIxN2ZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+          "version": "repo-lines-v1:sha256:f61a53e8532ee6be061e14073fdf84ceac47386cd4232cadd7257564f90a55a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYTUzZTg1MzJlZTZiZTA2MWUxNDA3M2ZkZjg0Y2VhYzQ3Mzg2Y2Q0MjMyY2FkZDcyNTc1NjRmOTBhNTVhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYTUzZTg1MzJlZTZiZTA2MWUxNDA3M2ZkZjg0Y2VhYzQ3Mzg2Y2Q0MjMyY2FkZDcyNTc1NjRmOTBhNTVhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ5MjM4NjBhMjU0MTRiN2Q4ZTNlNzZhZDBmZmQwNmUxNGZkYTNiMzFjMDM2NTZkMmZlNTAzZmQ3MzkxZGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
         }
       ]
     },
@@ -105,6 +105,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:14:57.969Z"
+    "at": "2026-12-21T08:12:55.313Z"
   }
 }
