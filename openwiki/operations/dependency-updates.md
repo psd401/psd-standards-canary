@@ -1,19 +1,19 @@
 ---
 type: Operations Policy
 title: Dependency updates and Dependabot policy
-description: Operations policy for Dependabot in psd-standards-canary. Covers the single weekly github-actions entry, why no bun ecosystem entry exists while the package has zero dependencies and no bun.lock, the npm-entry warning, what to add with the first real dependency, and how Dependabot pull requests reach the auto-merge caller.
-tags: [dependabot, dependencies, bun, lockfile, github-actions, supply-chain, auto-merge]
+description: Operations policy for Dependabot in psd-standards-canary. Covers the single weekly github-actions entry with its 7-day cooldown and PSD401/.github exclusion, why no bun ecosystem entry exists while the package has zero dependencies and no bun.lock, the npm-entry warning, what to add with the first real dependency, how Dependabot pull requests reach the auto-merge caller, and the current reusable-workflow pins.
+tags: [dependabot, dependencies, bun, lockfile, github-actions, cooldown, supply-chain, auto-merge]
 openwiki:
   roles: [operations, delivery]
   change_kinds: [dependency-policy, dependabot, lockfile]
-  source_paths: [.github/dependabot.yml, package.json, .github/workflows/dependabot-auto-merge.yml, .github/workflows/claude-review.yml, .github/workflows/psd-ci.yml]
-  symbols: [updates, package-ecosystem, jobs.auto-merge, jobs.claude-review-dependabot]
+  source_paths: [.github/dependabot.yml, package.json, .github/workflows/dependabot-auto-merge.yml, .github/workflows/claude-review.yml, .github/workflows/psd-ci.yml, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml]
+  symbols: [updates, package-ecosystem, cooldown, exclude, jobs.auto-merge, jobs.claude-review-dependabot]
   test_paths: []
-  invariants: ["package.json declares no dependencies, and the repository commits no bun.lock or other lockfile.", "dependabot.yml has exactly one update entry: package-ecosystem github-actions, directory /, weekly schedule. No bun or npm entry is present.", "The bun ecosystem entry is described only in comments and must be added together with the first real dependency and its committed bun.lock.", "Five uses: references point to PSD401/.github 35a8234b... with # v1.24.0 (psd-ci, openwiki-update, security-scan, claude-review main job, dependabot-auto-merge); the claude-review-dependabot shim points to bf041d7e... with # v1.22.4.", "The dependabot-auto-merge caller acts only on pull requests whose author is dependabot[bot]."]
+  invariants: ["package.json declares no dependencies, and the repository commits no bun.lock or other lockfile.", "dependabot.yml has exactly one update entry: package-ecosystem github-actions, directory /, weekly schedule, cooldown default-days 7, and exclude PSD401/.github/*. No bun or npm entry is present.", "The bun ecosystem entry is described only in comments and must be added together with the first real dependency and its committed bun.lock.", "Six uses: references point to PSD401/.github: the main claude-review job pins 35a8234b... with # v1.24.0; the claude-review-dependabot shim, dependabot-auto-merge, openwiki-update, psd-ci and security-scan pin c911a6a7... with # v1.27.0.", "The dependabot-auto-merge caller acts only on pull requests whose author is dependabot[bot]."]
   validation_commands: ["git diff -- .github/dependabot.yml", "grep -rn \"uses:\" .github/workflows | grep -vE \"@[0-9a-f]{40} # v[0-9]+\\.[0-9]+\\.[0-9]+$\""]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:14:57.969Z
+    at: 2026-12-21T08:12:55.313Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -29,7 +29,7 @@ sources:
     resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:14:57.969Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:12:55.313Z" }
 ---
 
 # Dependency updates and Dependabot policy
@@ -41,6 +41,10 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:14:57.969Z" }
 `.github/dependabot.yml` contains one update entry:
 
 - `package-ecosystem: github-actions`, `directory: /`, and `schedule.interval: weekly`.
+- `cooldown.default-days: 7`, which the file comment ties to `standards/04` rule 4 (7 days on github-actions entries).
+- `cooldown.exclude: "PSD401/.github/*"`. The org's own `PSD401/.github` reusable workflows are excluded from that cooldown. The file comment records this exclusion as a staff member's decision dated 2026-12-17, citing the same rule.
+
+Dependabot names each reusable workflow `PSD401/.github/.github/workflows/<file>.yml` and matches the exclude pattern case-sensitively. The pattern therefore uses the owner spelling `PSD401` exactly as the `uses:` lines write it. If the owner is spelled differently, the exclusion silently stops matching and PSD401/.github pins fall back under the 7-day cooldown.
 
 The file starts with a comment block that says it is "Managed per PSD standards". That comment block is the only place the bun decision is recorded. It describes an entry that is not in the file.
 
@@ -69,35 +73,37 @@ Dependabot's `github-actions` ecosystem watches the `uses:` lines in the five ca
 
 Because this repository has no npm dependencies and Dependabot watches only `github-actions`, the development-dependency branch of the eligibility rule cannot be exercised here. In practice, the only Dependabot pull requests that could reach the auto-merge path are shared-workflow bumps. The eligibility decision itself lives in the reusable workflow, which is not in this repository, so it is not verifiable from these files.
 
-Whether Dependabot actually opens pull requests for this repository is not verifiable from files. Check the Dependabot activity and pull request list in the GitHub repository settings. The caller-level path from a Dependabot pull request through its checks to auto-merge or human review is traced in [CI workflows](../delivery/ci-workflows.md#dependabot-auto-merge-scope); this page does not restate it.
+Whether Dependabot actually opens pull requests for this repository is not verifiable from files. Check the Dependabot activity and pull request list in the GitHub repository settings. The caller-level path from a Dependabot pull request through its checks to auto-merge or human review is traced in [CI workflows](../delivery/ci-workflows.md#dependabot-auto-merge-scope), and the end-to-end lifecycle is described in [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md); this page does not restate it.
 
 Dependabot-authored pull requests also trigger the `claude-review.yml` workflow. Its main job `claude-review` is skipped for `dependabot[bot]` actors. The companion job `claude-review-dependabot`, with `name: claude-review` and `permissions: {}`, calls the no-op `reusable-claude-review-skip.yml` so the required `claude-review` check still reports. See [CI workflows](../delivery/ci-workflows.md#required-check-shim-for-dependabot-pull-requests) for the trigger and permission details of each caller.
 
 ## Pinned reusable workflows
 
-The `github-actions` ecosystem is the path that keeps `uses:` pins current. The current state is:
+The `github-actions` ecosystem is the path that keeps `uses:` pins current, and the cooldown exclusion above lets the `PSD401/.github` pins be proposed without waiting. The current state is:
 
-- Five `uses:` references pin `PSD401/.github` to `35a8234be2dc3e8908785380f1d0ddd45b9f848d` with the comment `# v1.24.0`. They are the main `claude-review` job in `claude-review.yml`, `openwiki-update.yml`, `psd-ci.yml`, `security-scan.yml`, and `dependabot-auto-merge.yml`.
-- The companion `claude-review-dependabot` job in `claude-review.yml` pins `PSD401/.github` reusable-claude-review-skip to `bf041d7e251023502d143a5af3b19bdf449ac65c` with the comment `# v1.22.4`. It is the only reference still on the older release.
+- Six `uses:` references point to `PSD401/.github`. The main `claude-review` job in `claude-review.yml` is the only one still on the older release: it pins `35a8234be2dc3e8908785380f1d0ddd45b9f848d` with the comment `# v1.24.0`.
+- The other five references pin `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` with the comment `# v1.27.0`. They are the companion `claude-review-dependabot` shim in `claude-review.yml`, `dependabot-auto-merge.yml`, `openwiki-update.yml`, `psd-ci.yml`, and `security-scan.yml`.
 
-Each of these pins is a per-file edit. The auto-merge caller and the four other main callers share `v1.24.0`, but the no-op shim remains on `v1.22.4`, so a repository-wide release bump has to touch that line as well. The pinning rule itself, and how to change a pin, are described in [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md).
+Each of these pins is a per-file edit, so a repository-wide release bump has to touch every `uses:` line. The main `claude-review` job is the line that currently differs from the rest. The pinning rule itself, and how to change a pin, are described in [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md).
 
 ## Verification
 
-- `git diff -- .github/dependabot.yml` shows the change to the Dependabot configuration. The expected result for this policy is a single `github-actions` entry; any added `bun` or `npm` entry must come with a committed lockfile.
-- Confirm the pins with `grep -rn "uses:" .github/workflows`. Expect six lines: five at `35a8234b…` with `# v1.24.0` and one at `bf041d7e…` with `# v1.22.4` (the `claude-review-dependabot` shim).
+- `git diff -- .github/dependabot.yml` shows the change to the Dependabot configuration. The expected result for this policy is a single `github-actions` entry that keeps the cooldown and the `PSD401/.github/*` exclusion; any added `bun` or `npm` entry must come with a committed lockfile.
+- Confirm the pins with `grep -rn "uses:" .github/workflows`. Expect six lines: one at `35a8234b…` with `# v1.24.0` (the main `claude-review` job) and five at `c911a6a7…` with `# v1.27.0`.
 - Confirm every reference has the required form. An empty result from the following command means every `uses:` line is a 40-character SHA with a same-line `# vX.Y.Z` comment:
 
   ```sh
   grep -rn "uses:" .github/workflows | grep -vE "@[0-9a-f]{40} # v[0-9]+\.[0-9]+\.[0-9]+$"
   ```
 
-- Dependabot activity is visible only in the GitHub repository settings and pull request list. No local command exercises Dependabot.
+- Dependabot activity is visible only in the GitHub repository settings and pull request list. No local command exercises Dependabot, including whether the cooldown exclusion matches in practice.
 - After a bun entry is added, confirm that `bun.lock` is committed in the same change. The frozen-lockfile install that the comment relies on is not run by any local command here, so check it with a pull request run.
 
 ## Related
 
 - [Build and test scripts](../delivery/build-and-test.md) for the two package scripts, which use no installed packages today.
 - [CI workflows](../delivery/ci-workflows.md) for the caller workflows that Dependabot pull requests run.
+- [Dependabot pull request lifecycle](../workflows/dependabot-pull-request-lifecycle.md) for the end-to-end path of a Dependabot pull request.
 - [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md) for the pinning rule and its verification.
+- [OpenWiki maintenance](openwiki-maintenance.md) for how this wiki is regenerated.
 - [Architecture overview](../architecture/overview.md) for why the package is kept dependency-free.

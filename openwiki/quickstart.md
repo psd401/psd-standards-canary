@@ -1,7 +1,7 @@
 ---
 type: Wiki Entrypoint
 title: psd-standards-canary wiki quickstart
-description: Start here. Explains what the psd-standards-canary repository is (a throwaway PSD401 enforcement-testing repo with a minimal Node package), maps common change intents to source entry points, symbols, focused tests, and validation commands, and links every major wiki section.
+description: Start here. Explains that psd-standards-canary is a throwaway PSD401 enforcement-testing repo (a minimal Node package plus five caller workflows), maps common change intents to source entry points, symbols, focused tests and validation commands, and links every major wiki section.
 tags: [quickstart, overview, navigation, canary, ci, openwiki]
 openwiki:
   roles: [repository, architecture]
@@ -11,6 +11,9 @@ openwiki:
   test_paths: [test/canary.test.js]
   invariants: ["The repository is a throwaway enforcement-testing canary with zero JavaScript dependencies.", "Every reusable workflow uses reference is pinned to a full commit SHA with a same-line version comment."]
   validation_commands: ["node --test \"test/**/*.test.js\"", "node -e \"console.log('build ok')\""]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-21T08:12:55.313Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -32,10 +35,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-eaf7e320f072b6a34ace8604
     resource: repo://test/canary.test.js
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:14:49.957Z" }
-verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-30T08:14:49.957Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:12:55.313Z" }
 ---
 
 # psd-standards-canary wiki quickstart
@@ -48,7 +48,6 @@ verified:
 - [SHA-pinned reusable workflows](concepts/sha-pinned-reusable-workflows.md): why every `uses:` reference is a full commit SHA with a version comment, and how those pins are maintained.
 - [Build and test](delivery/build-and-test.md): the `build` and `test` scripts, the single unit test, and the glob form that `node --test` requires.
 - [CI workflows](delivery/ci-workflows.md): triggers, permissions, concurrency, and secrets for the `CI`, `Claude Review`, `Dependabot auto-merge`, `OpenWiki Update`, and `Security Scan` workflows, and how each delegates to a reusable workflow in `PSD401/.github`.
-<!-- openwiki: broken internal link [workflows/dependabot-pull-request-lifecycle.md] file "workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - [Dependabot pull request lifecycle](workflows/dependabot-pull-request-lifecycle.md): how a Dependabot pull request moves through the CI caller, the Claude review shim, the auto-merge caller, and the required check context, and where a person still has to act.
 - [OpenWiki maintenance](operations/openwiki-maintenance.md): how the committed `openwiki/` tree is regenerated, why it is committed here, and the rules for editing it.
 - [Dependency updates](operations/dependency-updates.md): the Dependabot policy, the deliberate absence of a bun ecosystem entry, and what to add with the first real dependency.
@@ -62,16 +61,14 @@ Use this table to go from a change intent to the first files to read. Commands r
 | Unit test behavior or the test runner | [Build and test](delivery/build-and-test.md) | `test/canary.test.js`, `package.json` | `test` case "the canary sings"; `scripts.test` | `node --test test/canary.test.js` | `node --test "test/**/*.test.js"` |
 | Build script output | [Build and test](delivery/build-and-test.md) | `package.json` | `scripts.build` | none | `node -e "console.log('build ok')"` |
 | Rules for `uses:` pins and version comments | [SHA-pinned reusable workflows](concepts/sha-pinned-reusable-workflows.md) | `.github/workflows/*.yml`, `.github/dependabot.yml` | `uses:` refs; same-line `# vX.Y.Z` comments | none local | `grep -rn 'uses:' .github/workflows` |
-| PR and push CI wiring (`CI` workflow) | [CI workflows](delivery/ci-workflows.md) | `.github/workflows/psd-ci.yml` | job `psd-ci`; `uses:` of `reusable-psd-ci.yml` pinned to SHA `bf041d7e…` (`# v1.22.4`) | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
-| Claude review triggers, permissions, or secrets (`Claude Review` workflow) | [CI workflows](delivery/ci-workflows.md) | `.github/workflows/claude-review.yml` | job `claude-review`; `if` skipping `dependabot[bot]`; `id-token: write`; `uses:` of `reusable-claude-review.yml` pinned to SHA `bf041d7e…` (`# v1.22.4`); `secrets` passing only `BEDROCK_API_KEY` | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
-<!-- openwiki: broken internal link [workflows/dependabot-pull-request-lifecycle.md] file "workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-| Dependabot required-check shim (`claude-review-dependabot` job) | [Dependabot pull request lifecycle](workflows/dependabot-pull-request-lifecycle.md) | `.github/workflows/claude-review.yml` | job `claude-review-dependabot` with `name: claude-review`; `permissions: {}`; `if` matching `dependabot[bot]`; calls `reusable-claude-review-skip.yml` pinned to SHA `bf041d7e…` (`# v1.22.4`) | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
-<!-- openwiki: broken internal link [workflows/dependabot-pull-request-lifecycle.md] file "workflows/dependabot-pull-request-lifecycle.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-| Dependabot auto-merge trigger, actor guard, write permissions, or merge method (`Dependabot auto-merge` workflow) | [Dependabot pull request lifecycle](workflows/dependabot-pull-request-lifecycle.md) | `.github/workflows/dependabot-auto-merge.yml` | job `auto-merge`; `if` matching `dependabot[bot]`; top-level `permissions: {}`; job `contents: write` and `pull-requests: write`; `uses:` of `reusable-dependabot-auto-merge.yml` pinned to SHA `fee7c33b…` (`# v1.23.0`); `with: merge_method: squash` | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
-| Org security scan triggers, permissions, or secrets (`Security Scan` workflow) | [CI workflows](delivery/ci-workflows.md) | `.github/workflows/security-scan.yml` | job `security-scan`; top-level `permissions: contents: read`; no `secrets: inherit`; `uses:` of `reusable-security-scan.yml` pinned to SHA `bf041d7e…` (`# v1.22.4`) | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
-| OpenWiki regeneration triggers, permissions, secrets, or concurrency | [OpenWiki maintenance](operations/openwiki-maintenance.md) | `.github/workflows/openwiki-update.yml` | job `openwiki`; `concurrency.group` `openwiki`; `permissions`; `secrets` passing `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY` by name | none local | `git status --short openwiki` after a manual run |
+| PR and push CI wiring (`CI` workflow) | [CI workflows](delivery/ci-workflows.md) | `.github/workflows/psd-ci.yml` | job `psd-ci`; `uses:` of `reusable-psd-ci.yml` pinned to SHA `c911a6a7…` (`# v1.27.0`) | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
+| Claude review triggers, permissions, or secrets (`Claude Review` workflow) | [CI workflows](delivery/ci-workflows.md) | `.github/workflows/claude-review.yml` | job `claude-review`; `if` skipping `dependabot[bot]`; `id-token: write`; `uses:` of `reusable-claude-review.yml` pinned to SHA `35a8234b…` (`# v1.24.0`); `secrets` passing only `BEDROCK_API_KEY` | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
+| Dependabot required-check shim (`claude-review-dependabot` job) | [Dependabot pull request lifecycle](workflows/dependabot-pull-request-lifecycle.md) | `.github/workflows/claude-review.yml` | job `claude-review-dependabot` with `name: claude-review`; `permissions: {}`; `if` matching `dependabot[bot]`; calls `reusable-claude-review-skip.yml` pinned to SHA `c911a6a7…` (`# v1.27.0`) | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
+| Dependabot auto-merge trigger, actor guard, write permissions, or merge method (`Dependabot auto-merge` workflow) | [Dependabot pull request lifecycle](workflows/dependabot-pull-request-lifecycle.md) | `.github/workflows/dependabot-auto-merge.yml` | job `auto-merge`; `if` matching `dependabot[bot]`; top-level `permissions: {}`; job `contents: write` and `pull-requests: write`; `uses:` of `reusable-dependabot-auto-merge.yml` pinned to SHA `c911a6a7…` (`# v1.27.0`); `with: merge_method: squash` and `psd_reusable_pins: true` | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
+| Security scan triggers, permissions, or secrets (`Security Scan` workflow) | [CI workflows](delivery/ci-workflows.md) | `.github/workflows/security-scan.yml` | job `security-scan`; `on:` `pull_request`, `push` to `main`, cron `0 9 * * 1`, `workflow_dispatch`; top-level `permissions: contents: read`; no `secrets: inherit`; `uses:` of `reusable-security-scan.yml` pinned to SHA `c911a6a7…` (`# v1.27.0`) | none local; check the GitHub Actions run | `git diff --check -- .github/workflows` |
+| OpenWiki regeneration triggers, permissions, secrets, or concurrency | [OpenWiki maintenance](operations/openwiki-maintenance.md) | `.github/workflows/openwiki-update.yml` | job `openwiki`; `on:` `workflow_dispatch` and cron `0 8 * * 1` (no push trigger); `concurrency.group` `openwiki` with `cancel-in-progress: true`; `permissions`; `secrets` passing `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY` by name | none local | `git status --short openwiki` after a manual run |
 | Editing or regenerating wiki pages | [OpenWiki maintenance](operations/openwiki-maintenance.md) | `openwiki/` (generated) | `openwiki/.last-update.json` `gitHead` | none | `git status --short openwiki` |
-| Dependabot scope or the bun ecosystem | [Dependency updates](operations/dependency-updates.md) | `.github/dependabot.yml`, `package.json` | `updates` `github-actions` entry | none | `git diff -- .github/dependabot.yml` |
+| Dependabot scope, cooldown, or the bun ecosystem | [Dependency updates](operations/dependency-updates.md) | `.github/dependabot.yml`, `package.json` | `updates` `github-actions` entry; `cooldown.default-days: 7`; `cooldown.exclude` `PSD401/.github/*` | none | `git diff -- .github/dependabot.yml` |
 | Adding the first runtime or dev dependency | [Dependency updates](operations/dependency-updates.md) | `package.json`, `.github/dependabot.yml` | `dependencies`, `package-ecosystem` | `node --test test/canary.test.js` | Commit `bun.lock` with the change, then run `npm test` and `npm run build` |
 | Repository purpose, enforcement boundary, or licensing | [Architecture overview](architecture/overview.md) | `README.md`, `LICENSE` | MIT license text | none | none |
 
@@ -79,12 +76,12 @@ Use this table to go from a change intent to the first files to read. Commands r
 
 - Prefer the narrowest check that proves the change. `node --test test/canary.test.js` is the fastest focused test. `npm test` runs `node --test "test/**/*.test.js"`, and `npm run build` runs `node -e "console.log('build ok')"`. Preserve complete failure output.
 - Workflow changes can only be fully validated by GitHub Actions. There is no local runner for the reusable workflows, so locally run `git diff --check -- .github/workflows` and inspect the GitHub Actions run.
-- Every `uses:` ref must be a full commit SHA with a same-line `# vX.Y.Z` comment, never a branch such as `@main`. Quick check: `grep -rn 'uses:' .github/workflows`. The reasoning is in [SHA-pinned reusable workflows](concepts/sha-pinned-reusable-workflows.md) and [CI workflows](delivery/ci-workflows.md#callers). Five refs pin `PSD401/.github` at `bf041d7e…` (`# v1.22.4`); `dependabot-auto-merge.yml` pins `fee7c33b…` (`# v1.23.0`). Pin new callers to the release of the reusable workflow they call rather than assuming one shared version.
+- Every `uses:` ref must be a full commit SHA with a same-line `# vX.Y.Z` comment, never a branch such as `@main`. Quick check: `grep -rn 'uses:' .github/workflows`. The reasoning is in [SHA-pinned reusable workflows](concepts/sha-pinned-reusable-workflows.md) and [CI workflows](delivery/ci-workflows.md#callers). Five refs (`psd-ci`, `openwiki-update`, `security-scan`, `dependabot-auto-merge`, and the `claude-review-dependabot` skip shim) pin `PSD401/.github` at `c911a6a7…` (`# v1.27.0`). The main `claude-review` job pins `35a8234b…` (`# v1.24.0`) and lags the other callers. Pin new callers to the release of the reusable workflow they call rather than assuming one shared version.
 - OpenWiki is optional just-in-time context, not required startup reading. Per `AGENTS.md`, use retrieval only when the user asks, when unfamiliar architecture or dependency behavior materially affects the task, or when source inspection leaves an important uncertainty. If retrieval tools are unavailable, read this page and follow its links. Source code and tests stay authoritative.
 - Do not hand-edit `openwiki/` pages unless explicitly asked; regenerate them through the OpenWiki workflow, and update source or docs so the next regeneration reflects the change. See [OpenWiki maintenance](operations/openwiki-maintenance.md).
 - If `npm` fails to start in your environment (for example `node: not found`), run the underlying command shown in the table directly with `node`.
 
 ## Backlog
 
-- **Reusable workflow internals** (`PSD401/.github` `reusable-psd-ci.yml`, `reusable-openwiki.yml`, `reusable-security-scan.yml`, `reusable-claude-review.yml`, `reusable-claude-review-skip.yml`, `reusable-dependabot-auto-merge.yml` at `v1.22.4` and `v1.23.0`): not in this repository, so steps, required checks, scanners, review behavior, and the Dependabot auto-merge eligibility rule are unverified here. Source anchor: `.github/workflows/psd-ci.yml`, `.github/workflows/openwiki-update.yml`, `.github/workflows/security-scan.yml`, `.github/workflows/claude-review.yml`, `.github/workflows/dependabot-auto-merge.yml`. Reason: evidence is outside this checkout. Covered as caller-side behavior in [CI workflows](delivery/ci-workflows.md).
+- **Reusable workflow internals** (`PSD401/.github` `reusable-psd-ci.yml`, `reusable-openwiki.yml`, `reusable-security-scan.yml`, `reusable-claude-review.yml`, `reusable-claude-review-skip.yml`, `reusable-dependabot-auto-merge.yml` at `v1.27.0`, and `reusable-claude-review.yml` at `v1.24.0` for the main review job): not in this repository, so steps, required checks, scanners, review behavior, and the Dependabot auto-merge eligibility rule are unverified here. Source anchor: `.github/workflows/psd-ci.yml`, `.github/workflows/openwiki-update.yml`, `.github/workflows/security-scan.yml`, `.github/workflows/claude-review.yml`, `.github/workflows/dependabot-auto-merge.yml`. Reason: evidence is outside this checkout. Covered as caller-side behavior in [CI workflows](delivery/ci-workflows.md).
 - **Org enforcement settings** (branch rulesets, required status checks, secret scanning, Actions policy): configured in GitHub settings and the org repository, not in files here. Source anchor: `README.md`. Reason: out of scope for file-based documentation; the architecture page describes only the repository's side.

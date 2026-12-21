@@ -13,7 +13,7 @@ openwiki:
   validation_commands: ["git status --short openwiki", "Check the OpenWiki Update workflow run in GitHub Actions after a manual dispatch or a Monday cron run."]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:14:57.969Z
+    at: 2026-12-21T08:12:55.313Z
 sources:
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://AGENTS.md
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:14:57.969Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:12:55.313Z" }
 ---
 
 # OpenWiki maintenance
@@ -44,13 +44,13 @@ The job runs in concurrency group `openwiki` with `cancel-in-progress: true`. Th
 
 - **Write grants**: the caller job declares `contents: write` and `pull-requests: write`. Its inline comment says the caller must grant `contents: write` because the org default token is read-only.
 - **Named secrets only**: the caller forwards exactly two secrets by name, `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`. It does not use `secrets: inherit`. The caller does not say what either secret is used for; the reusable workflow defines that and is not inspectable here.
-- **Base branch**: the caller passes `base_branch: main` as its only input.
+- **Base branch**: the caller passes `base_branch: main` as its only input (the `with:` block at lines 21-22 of the caller).
 
 The canonical policy for secret forwarding across all callers, and the reasons for it, are in [CI workflows](../delivery/ci-workflows.md#callers).
 
 ## Pinning
 
-The `uses:` line pins the reusable workflow to commit `35a8234be2dc3e8908785380f1d0ddd45b9f848d`, annotated `# v1.24.0`. A merge or release in `PSD401/.github` does not change runs in this repository until this line is edited, either by hand or by a Dependabot pull request that rewrites it. The pin rule and its maintenance are described in [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md).
+The `uses:` line pins the reusable workflow to commit `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd`, with an inline `# v1.27.0` comment marking the release that commit corresponds to. A merge or release in `PSD401/.github` does not change runs in this repository until this line is edited, either by hand or by a Dependabot pull request that rewrites it. The pin rule and its maintenance are described in [SHA-pinned reusable workflows](../concepts/sha-pinned-reusable-workflows.md).
 
 ## Run flow
 

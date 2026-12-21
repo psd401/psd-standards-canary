@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [psd-standards-canary wiki quickstart](quickstart.md) - Start here. Explains what the psd-standards-canary repository is (a throwaway PSD401 enforcement-testing repo with a minimal Node package), maps common change intents to source entry points, symbols, focused tests, and validation commands, and links every major wiki section.
+- [psd-standards-canary wiki quickstart](quickstart.md) - Start here. Explains that psd-standards-canary is a throwaway PSD401 enforcement-testing repo (a minimal Node package plus five caller workflows), maps common change intents to source entry points, symbols, focused tests and validation commands, and links every major wiki section.
 
 # Directories
 
