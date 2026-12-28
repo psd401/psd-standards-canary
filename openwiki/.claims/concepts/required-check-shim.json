@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7274895645be0e9b55904c2a635875626daaa665e69474bc649d5c08936a7bf8",
+  "claims": [
+    {
+      "id": "claim_e0474cd2535c49acb269abcaebe56fbb",
+      "statement": "The real claude-review job in claude-review.yml is skipped only when the pull request author, the triggering actor, and the head repository are all Dependabot or this repository: its if condition is negated over author login dependabot[bot], github.actor dependabot[bot], and head repo full_name equal to github.repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L14-L18",
+          "version": "repo-lines-v1:sha256:ac990aa8b651fa2a8367b975604fee15dc8f4c22a8be87ecc7b1f82d028e6240:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzYzQ1MWFhYjk4N2I1YTEzY2E2NDEyZGQwZmNkZjg5YTc5ODY3ZjljNTQyYTJjZDgzODc3NzI4YzVjNjVmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzYWU5ZDY5N2ZmM2MzYjFlYzFhMDI3ZjY4OWU1NzMzZDczZjRjODc1ZjkxMTdkNWZmOGUxNjA0ZGQ5ZGM0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZhMjVlMWZkNDU0NmE0ODZkM2E3MTMxZTU5ODU1M2QyMGFlZWVmYWJmZTJhMzMyYmM3N2EyY2NlYmY4YWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjczOGYxZDc1ZTk3NmQwZjA4ZmZlNWNjYzM3N2EwZjc3ZmRkNTcxZGEwYzZlNmVhOWNlYjQ0MmYzZDkzYThjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b031b3677c8465d9c1b0639aa26b145",
+      "statement": "The three-part actor and fork guard exists because testing the actor alone let a fork pull request that Dependabot pushed to pass unreviewed; under the guard such pull requests are not skipped and fall through to the real review path.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L14-L18",
+          "version": "repo-lines-v1:sha256:ac990aa8b651fa2a8367b975604fee15dc8f4c22a8be87ecc7b1f82d028e6240:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzYzQ1MWFhYjk4N2I1YTEzY2E2NDEyZGQwZmNkZjg5YTc5ODY3ZjljNTQyYTJjZDgzODc3NzI4YzVjNjVmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzYWU5ZDY5N2ZmM2MzYjFlYzFhMDI3ZjY4OWU1NzMzZDczZjRjODc1ZjkxMTdkNWZmOGUxNjA0ZGQ5ZGM0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZhMjVlMWZkNDU0NmE0ODZkM2E3MTMxZTU5ODU1M2QyMGFlZWVmYWJmZTJhMzMyYmM3N2EyY2NlYmY4YWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjczOGYxZDc1ZTk3NmQwZjA4ZmZlNWNjYzM3N2EwZjc3ZmRkNTcxZGEwYzZlNmVhOWNlYjQ0MmYzZDkzYThjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2361e4d0fb7640b59764764724285a97",
+      "statement": "A skipped job reports only its job name, so the claude-review-dependabot job is named claude-review to make the required claude-review context report on Dependabot pull requests; the file comments state that production repositories require a claude-review / claude-review check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L22-L25",
+          "version": "repo-lines-v1:sha256:403bb3d49501a3446fedac32008f975ee1949db1302c531be637c5f87cb61dd6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVlYjk3NmNlYjRkM2YxNDBiZTkxNjI1MWM5OWU3MjEwYmI5NzVmMmZhMTlhYTgzYWM0M2VjMjE0ZDEyMzFiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVkZTAxYzBhZTJjYjkxZTAxM2Y0N2I2MGEyMjQ5NjE5Y2RkZTBkOGU3M2RhN2UyYzViYzRjNzFmM2E4NWU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjczOGYxZDc1ZTk3NmQwZjA4ZmZlNWNjYzM3N2EwZjc3ZmRkNTcxZGEwYzZlNmVhOWNlYjQ0MmYzZDkzYThjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRmODUxNzMxMTU4M2Q5MGFhOWFkZWM3MjExMGIyYmUwNGM5NjI4NGNiYjNkNmMwODZjM2MwYjRlNWZmNGMyNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5de5e15ae20744f9ae5cb6ec768d4c55",
+      "statement": "The claude-review-dependabot shim runs only when the pull request author, the actor, and the head repository match the Dependabot in-repo condition, has permissions set to none, and calls the no-op reusable-claude-review-skip.yml pinned at c911a6a7e23f5a9fa4673576f164b7b6f2149ffd (# v1.27.0), so it reports a result without reviewing.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L26-L30",
+          "version": "repo-lines-v1:sha256:ba493f6cf0b54395dfc6fbfc3c59e2585d4fe4703826f4dfed730bd810b05a59:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA4NGI5ZmJlZWVmNGZjZTNkNTc0MDgyYjkxZTA1MWZmNzJiMTI3Y2M3MjU3M2FkMjc1MWMzZjQxMzhiMGMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM1NzZiNDg3ODE3ZTZiOTQzNTZjMDg5N2U3MGNjN2UyMmQ1MmY3OGRiZjQzZmU0YTI4MzYzNmU1YTBlNzEyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIzNzA3ZGVlN2RmNmU4NzJjNDg4ZTUwMjBjMTBmMjBkMmQ0Nzk0OTIxZThhZDA3OGFiNzMwOTI2NGIyMDNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRhNjVlZTlkNmVlYmNiYWQ3YWRiNDM0YmVjZTRiZjQ2NWY2OWJmMTlkY2IxN2ZmYmRlYjdkODZmZGNiMzY4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_91577aebf3a4447aad0f6db893e7ea35",
+      "statement": "The real review job and the shim use complementary guard expressions, so exactly one job named claude-review runs for each pull request event; changing either guard to match the other case would either run a human pull request through the no-op or run the real review without its grants.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L18-L30",
+          "version": "repo-lines-v1:sha256:e85319fac4f91b7aae3e1f1e9c0e97a851870d4fc23a1201ed2ef8372f15ab7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmM2FlOWQ2OTdmZjNjM2IxZWMxYTAyN2Y2ODllNTczM2Q3M2Y0Yzg3NWY5MTE3ZDVmZjhlMTYwNGRkOWRjNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNTc2YjQ4NzgxN2U2Yjk0MzU2YzA4OTdlNzBjYzdlMjJkNTJmNzhkYmY0M2ZlNGEyODM2MzZlNWEwZTcxMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5MjRiZGY5N2U5YTAwODQyNGI5MzlhZDRkNWU2ODZkOTkwN2VhMmQ1MDc0MjM0Nzk2ZTk1NWYzZTE2ZWVlM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YTY1ZWU5ZDZlZWJjYmFkN2FkYjQzNGJlY2U0YmY0NjVmNjliZjE5ZGNiMTdmZmJkZWI3ZDg2ZmRjYjM2ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80420e0e6e4a44378edb3864e9cd7394",
+      "statement": "From v1.27.0 the real review job's reusable workflow posts review comments with the job GITHUB_TOKEN, so the job declares pull-requests: write, contents: read and issues: read and no longer needs id-token: write; the comment attributes this change to a CIO security review dated 2026-12-18, and states that reusables cannot elevate beyond the caller grant and the org default token is read-only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L7-L13",
+          "version": "repo-lines-v1:sha256:f4225943754acb7a0c94b6fe3ea952948ac885ff3d71e0867e2faf786f34ffea:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5MjkxZDM2OTk2ODQzNjY3MTFkNWY5NTE3MmU5MjgyOTFmNjY2ZTZiYjcxMjlmOWE3YWU5MGQ0MTc0YmNlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU3MDc5ZWRhMmRjNzI5MDk2MWZkNzI4ODQyYmJjM2MzZDBiMjEyNTUzMjQ1MTI3OGQxYWE3NTU3MzdkZGIzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI4MmM2ZjFkZDBkZGU5YjI3YWIwYzI0ZGEzODY4ZDEwNzNjNjYyMGJlM2U4NWZhOWY2ZWFmYzJjYzJhMTI3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFlNzFjMmZhZTVkYTllNWYwNjQ3YWFiZmIxNzQxZjk0ZTMyMzcwZGM3OGI5ZTI3MTBlMDI3OWE3NzM5Yzg5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4568fcdb140041afb9b6d45ef0dad1e4",
+      "statement": "The real claude-review job calls reusable-claude-review.yml pinned at a594985ffcf81b44a05981798ae692aef4a1de0a (# v1.29.2) and passes only BEDROCK_API_KEY, while the Dependabot shim remains pinned at the older v1.27.0 release, so the two jobs in the file run on different reusable releases.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L18-L30",
+          "version": "repo-lines-v1:sha256:e85319fac4f91b7aae3e1f1e9c0e97a851870d4fc23a1201ed2ef8372f15ab7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmM2FlOWQ2OTdmZjNjM2IxZWMxYTAyN2Y2ODllNTczM2Q3M2Y0Yzg3NWY5MTE3ZDVmZjhlMTYwNGRkOWRjNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNTc2YjQ4NzgxN2U2Yjk0MzU2YzA4OTdlNzBjYzdlMjJkNTJmNzhkYmY0M2ZlNGEyODM2MzZlNWEwZTcxMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5MjRiZGY5N2U5YTAwODQyNGI5MzlhZDRkNWU2ODZkOTkwN2VhMmQ1MDc0MjM0Nzk2ZTk1NWYzZTE2ZWVlM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YTY1ZWU5ZDZlZWJjYmFkN2FkYjQzNGJlY2U0YmY0NjVmNjliZjE5ZGNiMTdmZmJkZWI3ZDg2ZmRjYjM2ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3673c84ade2470c96a5195b166e9040",
+      "statement": "No local test exercises the claude-review guards or job names; package.json declares only build and test scripts, so a change to these workflow expressions must be verified by a pull request run in GitHub Actions.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:b55436d30c02813d10ee8a6f660702b9cb85df8f5be2e6712a4bc1bbe16a5374"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:04:09.547Z"
+  }
+}
