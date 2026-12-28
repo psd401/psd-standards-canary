@@ -1,11 +1,11 @@
 ---
 type: concept
 title: SHA-pinned reusable workflows
-description: The repository rule that every uses reference in .github/workflows points to a full 40-character commit SHA with a same-line # vX.Y.Z comment, pinned to PSD401/.github releases; covers the current pins (v1.27.0 for five references, with the main claude-review job still on v1.24.0), the Dependabot cooldown exclusion for PSD401/.github/*, how pins move, and how to verify and change them.
+description: The repository rule that every uses reference in .github/workflows points to a full 40-character commit SHA with a same-line # vX.Y.Z comment, pinned to PSD401/.github releases; covers the current pins (v1.29.2 for five callers and v1.27.0 for the claude-review-dependabot shim), the Dependabot cooldown exclusion for PSD401/.github/*, how pins move, and how to verify and change them.
 tags: [github-actions, reusable-workflows, supply-chain, dependabot, sha-pinning, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:12:55.313Z
+    at: 2026-12-28T08:04:09.547Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:12:55.313Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:04:09.547Z" }
 ---
 
 # SHA-pinned reusable workflows
@@ -40,7 +40,7 @@ uses: PSD401/.github/.github/workflows/<reusable>.yml@<40-character commit SHA> 
 - The same line carries a `# vX.Y.Z` comment naming the release that SHA corresponds to.
 - The reusable workflows come from `PSD401/.github` releases. The repository contains no `uses:` lines that point to a branch or to a local path in the files found by the search below.
 
-The rationale comes from commit messages, as summarized in [CI workflows](../delivery/ci-workflows.md): an earlier `@main` ref meant that any merge in `PSD401/.github` ran immediately in every caller, with this repository's permissions and secrets. The same messages say an organization standard requires SHA pins, with Dependabot bumping them. Git metadata is not available in this checkout, and the cited standard is not stored in this repository, so both statements are recorded as the commit messages give them and are not verified here.
+The rationale comes from commit messages, as summarized in [CI workflows](../delivery/ci-workflows.md): an earlier `@main` ref meant that any merge in `PSD401/.github` ran immediately in every caller, with this repository's permissions and secrets. The same messages say an organization standard requires SHA pins, with Dependabot bumping them. The commit messages describe the recent Dependabot bumps as moving the reusable-workflow pins from `1.27.0` to `1.29.2`. Git metadata is not readable as repository evidence in this checkout, and the cited standard is not stored in this repository, so these statements are recorded as the messages give them and are not verified here.
 
 ## What a pin controls
 
@@ -56,7 +56,7 @@ A pin is a property of the caller file, not a live link to upstream. The SHA in 
 
 Two details matter when this pattern is edited:
 
-- Dependabot names each reusable as `PSD401/.github/.github/workflows/<file>.yml`, and the file's comment states that the pattern is matched case-sensitively. The pattern therefore has to use the same owner casing that the `uses:` lines use. A differently cased owner would fall back to the 7-day cooldown.
+- Dependabot names each reusable as `PSD401/.github/.github/workflows/<file>.yml`, and the file's comment states that the pattern is matched case-sensitively. The pattern therefore has to use the same owner casing that the `uses:` lines use (`PSD401/`). A differently cased owner would fall back to the 7-day cooldown.
 - The file's comment attributes the exclusion to standards/04 rule 4 and records it as decided by a staff member on 2026-12-17. The standard itself is not stored in this repository.
 
 ## Current pins
@@ -65,16 +65,14 @@ The current `uses:` lines, as found in the workflow files, are:
 
 | Caller file | Job | Reusable workflow | Pin | Comment |
 |---|---|---|---|---|
-| `claude-review.yml` | `claude-review` | `reusable-claude-review.yml` | `35a8234be2dc3e8908785380f1d0ddd45b9f848d` | `# v1.24.0` |
+| `claude-review.yml` | `claude-review` | `reusable-claude-review.yml` | `a594985ffcf81b44a05981798ae692aef4a1de0a` | `# v1.29.2` |
 | `claude-review.yml` | `claude-review-dependabot` | `reusable-claude-review-skip.yml` | `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` | `# v1.27.0` |
-| `openwiki-update.yml` | `openwiki` | `reusable-openwiki.yml` | `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` | `# v1.27.0` |
-| `psd-ci.yml` | `psd-ci` | `reusable-psd-ci.yml` | `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` | `# v1.27.0` |
-| `security-scan.yml` | `security-scan` | `reusable-security-scan.yml` | `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` | `# v1.27.0` |
-| `dependabot-auto-merge.yml` | `auto-merge` | `reusable-dependabot-auto-merge.yml` | `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` | `# v1.27.0` |
+| `openwiki-update.yml` | `openwiki` | `reusable-openwiki.yml` | `a594985ffcf81b44a05981798ae692aef4a1de0a` | `# v1.29.2` |
+| `psd-ci.yml` | `psd-ci` | `reusable-psd-ci.yml` | `a594985ffcf81b44a05981798ae692aef4a1de0a` | `# v1.29.2` |
+| `security-scan.yml` | `security-scan` | `reusable-security-scan.yml` | `a594985ffcf81b44a05981798ae692aef4a1de0a` | `# v1.29.2` |
+| `dependabot-auto-merge.yml` | `auto-merge` | `reusable-dependabot-auto-merge.yml` | `a594985ffcf81b44a05981798ae692aef4a1de0a` | `# v1.29.2` |
 
-Five `uses:` references are on the current release, `v1.27.0` at commit `c911a6a7…`: the `claude-review-dependabot` shim in `claude-review.yml`, and one each in `openwiki-update.yml`, `psd-ci.yml`, `security-scan.yml`, and `dependabot-auto-merge.yml`.
-
-The main `claude-review` job in `claude-review.yml` is a known lag. It still pins `v1.24.0` at commit `35a8234b…`, three minor releases behind the `v1.27.0` pins used by the other five references. Its shim sibling in the same file has already moved to `v1.27.0`, so the two jobs in one file are on different releases. Because each line pins independently, this lag does not change the others, and bringing the main job up to date is a one-line edit that needs the same release check as any other pin change.
+Five callers are on the current release, `v1.29.2` at commit `a594985…`: the main `claude-review` job, `openwiki-update.yml`, `psd-ci.yml`, `security-scan.yml`, and `dependabot-auto-merge.yml`. The sixth reference, the Dependabot-only `claude-review-dependabot` shim, is still on `v1.27.0` at commit `c911a6a7…`. The two jobs in `claude-review.yml` therefore pin different releases. Because each line pins independently, that difference does not change the others; aligning the shim with the rest is a one-line edit that needs the same release check as any other pin change.
 
 These values are a snapshot of the current files. They are not a guarantee of what the reusable workflows do. Whenever a pin is changed, the new release must be checked as described in [Changing a pin](#changing-a-pin).
 
@@ -114,7 +112,7 @@ List every `uses:` line in the workflows:
 grep -rn 'uses:' .github/workflows
 ```
 
-Expect six lines: five at `c911a6a7…` with `# v1.27.0` (the `claude-review-dependabot` shim, `openwiki-update.yml`, `psd-ci.yml`, `security-scan.yml`, and `dependabot-auto-merge.yml`), and one at `35a8234b…` with `# v1.24.0` for the main job of `claude-review.yml`.
+Expect six lines: five at `a594985…` with `# v1.29.2` (the main `claude-review` job, `openwiki-update.yml`, `psd-ci.yml`, `security-scan.yml`, and `dependabot-auto-merge.yml`), and one at `c911a6a7…` with `# v1.27.0` for the `claude-review-dependabot` shim.
 
 Show only references that do not match the required form (a 40-character hex SHA followed by a `# vX.Y.Z` comment at the end of the line). An empty result means every reference conforms:
 
@@ -140,13 +138,13 @@ Treat a pin change as a change in what runs in CI and in what automatic merges c
 
 1. Confirm the target release with the `PSD401/.github` owners. The reusable workflows are not stored here, so their steps, required checks, and auto-merge rules cannot be inspected from this repository.
 2. Replace the full 40-character SHA and update the same-line `# vX.Y.Z` comment together. A SHA with a stale comment, or a comment without a SHA, breaks the rule.
-3. Change the line in the caller file that owns the job. Do not assume the other callers move with it: each `uses:` line is separate. If a shared release is being rolled out, update each caller deliberately and check its reusable workflow. The main `claude-review` job is the current outlier on `v1.24.0`.
-4. Keep `dependabot-auto-merge.yml` on its own pin unless the owners decide otherwise, and review its auto-merge scope whenever its release changes.
+3. Change the line in the caller file that owns the job. Do not assume the other callers move with it: each `uses:` line is separate. If a shared release is being rolled out, update each caller deliberately and check its reusable workflow. The Dependabot-only shim in `claude-review.yml` is the current outlier on `v1.27.0`.
+4. Review the auto-merge scope in `dependabot-auto-merge.yml` whenever its release changes, because that caller decides which Dependabot pull requests can merge without a person.
 5. Keep the `PSD401/.github/*` cooldown exclusion in `.github/dependabot.yml` in the same owner casing as the `uses:` lines. If the owner or casing of the reusable source ever changes, update the exclusion too, or those pins fall back to the 7-day cooldown.
 6. Do not reintroduce a branch ref such as `@main`. The rule exists to prevent upstream merges from running unreviewed.
 7. Run the verification commands above and `git diff --check -- .github/workflows`.
 
-Changes to the surrounding caller content have their own constraints. For example, the `dependabot[bot]` actor guard and the write permissions in `dependabot-auto-merge.yml` limit what an automatic merge can do, and the Dependabot guard in `claude-review.yml` avoids a startup failure: a Dependabot-triggered caller cannot grant `id-token: write` to the reusable, so the main job is skipped for that actor and the shim reports the required context instead. Those constraints are covered in [CI workflows](../delivery/ci-workflows.md) and should be preserved when a pin changes.
+Changes to the surrounding caller content have their own constraints. For example, the `dependabot[bot]` actor guard and the write permissions in `dependabot-auto-merge.yml` limit what an automatic merge can do. The Dependabot guard in `claude-review.yml` is a three-part condition (author, actor and same-repository head), and the shim job carries the same condition, so exactly one of the two jobs reports `claude-review` for any pull request. Those constraints are covered in [CI workflows](../delivery/ci-workflows.md) and should be preserved when a pin changes.
 
 ## Related
 
